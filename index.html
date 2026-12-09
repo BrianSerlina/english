@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HWG3 Unit 3: What Are These? 互動英語學習樂園</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      background-color: #FFFDF7;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    .font-en {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .card-shadow {
+      box-shadow: 0 8px 0px rgba(30, 41, 59, 0.12);
+    }
+    .btn-pop {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+    }
+    .btn-pop:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.18);
+    }
+    /* Flip Card Effect */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+    .animate-wobble:hover {
+      animation: wobble 0.4s ease-in-out;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF3C7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F59E0B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-sky-100 via-amber-50 to-orange-50">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-amber-400 shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Unit Title -->
+      <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-red-500 to-amber-500 flex items-center justify-center text-white text-2xl font-bold shadow-md">
+          🚋
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">HWG 3</span>
+            <span class="px-2 py-0.5 text-xs font-bold bg-amber-400 text-slate-900 rounded-full">Unit 3</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-800 font-en leading-tight">What Are These?</h1>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1 max-w-full">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3 py-2 rounded-xl font-bold text-sm sm:text-base bg-amber-400 text-slate-900 shadow-sm whitespace-nowrap">
+          🏠 單元首頁
+        </button>
+        <button onclick="switchTab('story')" id="nav-story" class="nav-btn px-3 py-2 rounded-xl font-bold text-sm sm:text-base bg-slate-100 hover:bg-sky-100 text-slate-700 whitespace-nowrap">
+          📖 故事劇場
+        </button>
+        <button onclick="switchTab('vocab')" id="nav-vocab" class="nav-btn px-3 py-2 rounded-xl font-bold text-sm sm:text-base bg-slate-100 hover:bg-emerald-100 text-slate-700 whitespace-nowrap">
+          🍔 單字與句型
+        </button>
+        <button onclick="switchTab('phonics')" id="nav-phonics" class="nav-btn px-3 py-2 rounded-xl font-bold text-sm sm:text-base bg-slate-100 hover:bg-purple-100 text-slate-700 whitespace-nowrap">
+          🚂 自然發音
+        </button>
+        <button onclick="switchTab('discover')" id="nav-discover" class="nav-btn px-3 py-2 rounded-xl font-bold text-sm sm:text-base bg-slate-100 hover:bg-rose-100 text-slate-700 whitespace-nowrap">
+          🥋 探索與文法
+        </button>
+      </nav>
+
+      <!-- Teacher Toolkit Toggle & Star Counter -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1 bg-yellow-100 border-2 border-yellow-400 px-3 py-1.5 rounded-full font-bold text-amber-800 text-sm" title="學習獲得的星星獎勵">
+          <span>⭐</span>
+          <span id="star-count">0</span>
+        </div>
+        <button onclick="toggleTeacherBar()" class="btn-pop px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center gap-1.5">
+          <span>👩‍🏫</span>
+          <span class="hidden sm:inline">教師小工具</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Teacher Classroom Toolkit -->
+    <div id="teacher-toolbar" class="hidden bg-indigo-950 text-white border-t-2 border-indigo-400 px-4 py-3 shadow-inner">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <!-- Team Scoreboard -->
+        <div class="bg-indigo-900/90 p-3 rounded-2xl border border-indigo-600 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-amber-300">🏆 小組計分板</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1 bg-rose-600/30 border border-rose-400 px-2.5 py-1 rounded-xl">
+              <span class="font-bold text-rose-200 text-sm">Team A:</span>
+              <span id="score-a" class="font-en font-extrabold text-xl text-white w-7 text-center">0</span>
+              <button onclick="updateTeamScore('a', 1)" class="w-6 h-6 rounded-lg bg-rose-500 hover:bg-rose-400 font-bold text-xs">+</button>
+              <button onclick="updateTeamScore('a', -1)" class="w-6 h-6 rounded-lg bg-slate-700 hover:bg-slate-600 font-bold text-xs">-</button>
+            </div>
+            <div class="flex items-center gap-1 bg-sky-600/30 border border-sky-400 px-2.5 py-1 rounded-xl">
+              <span class="font-bold text-sky-200 text-sm">Team B:</span>
+              <span id="score-b" class="font-en font-extrabold text-xl text-white w-7 text-center">0</span>
+              <button onclick="updateTeamScore('b', 1)" class="w-6 h-6 rounded-lg bg-sky-500 hover:bg-sky-400 font-bold text-xs">+</button>
+              <button onclick="updateTeamScore('b', -1)" class="w-6 h-6 rounded-lg bg-slate-700 hover:bg-slate-600 font-bold text-xs">-</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classroom Timer -->
+        <div class="bg-indigo-900/90 p-3 rounded-2xl border border-indigo-600 flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-emerald-300">⏱️ 課堂計時器</span>
+          <div class="flex items-center gap-2">
+            <span id="timer-display" class="font-en font-extrabold text-2xl text-emerald-300 bg-slate-900 px-3 py-0.5 rounded-xl tracking-wider">01:00</span>
+            <button onclick="setTimer(30)" class="px-2 py-1 text-xs font-bold bg-indigo-700 hover:bg-indigo-600 rounded-lg">30s</button>
+            <button onclick="setTimer(60)" class="px-2 py-1 text-xs font-bold bg-indigo-700 hover:bg-indigo-600 rounded-lg">1m</button>
+            <button onclick="toggleTimer()" id="timer-btn" class="px-2.5 py-1 text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-900 rounded-lg">開始</button>
+            <button onclick="resetTimer()" class="px-2 py-1 text-xs font-bold bg-slate-600 hover:bg-slate-500 rounded-lg">重置</button>
+          </div>
+        </div>
+
+        <!-- Lucky Seat / Student Picker -->
+        <div class="bg-indigo-900/90 p-3 rounded-2xl border border-indigo-600 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-bold text-pink-300">🎲 幸運抽籤</span>
+            <input type="number" id="max-students" value="30" min="2" max="60" class="w-12 px-1.5 py-0.5 text-center rounded-lg bg-slate-800 border border-indigo-400 text-sm font-bold text-white" title="全班人數">
+            <span class="text-xs text-indigo-200">號</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="lucky-result" class="px-3 py-0.5 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-lg min-w-[3.5rem] text-center">?</div>
+            <button onclick="pickLuckyStudent()" class="px-3 py-1 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-xs">抽一位！</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toast-content" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border-2 border-amber-400 font-bold flex items-center gap-2 text-base">
+      <span id="toast-icon">🎉</span>
+      <span id="toast-msg">太棒了！</span>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ==================== TAB 0: HOME & OVERVIEW ==================== -->
+    <section id="tab-home" class="tab-section space-y-8">
+      <!-- San Francisco Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 p-6 sm:p-10 text-white card-shadow border-4 border-white">
+        <!-- Decorative SVG Golden Gate Bridge & Cable Car -->
+        <svg class="absolute right-0 bottom-0 w-72 sm:w-96 h-48 sm:h-64 opacity-25 pointer-events-none" viewBox="0 0 400 240" fill="none">
+          <!-- Golden Gate Bridge -->
+          <path d="M20 200 L380 200" stroke="#EF4444" stroke-width="10"/>
+          <rect x="90" y="40" width="14" height="180" fill="#DC2626"/>
+          <rect x="270" y="40" width="14" height="180" fill="#DC2626"/>
+          <path d="M10 150 Q 50 130 90 50 Q 180 180 270 50 Q 325 130 390 150" stroke="#F87171" stroke-width="5" fill="none"/>
+          <line x1="130" y1="115" x2="130" y2="200" stroke="#FCA5A5" stroke-width="3"/>
+          <line x1="180" y1="145" x2="180" y2="200" stroke="#FCA5A5" stroke-width="3"/>
+          <line x1="230" y1="115" x2="230" y2="200" stroke="#FCA5A5" stroke-width="3"/>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold">
+              <span>🌉 美國舊金山大冒險</span>
+              <span>•</span>
+              <span>國小三年級英語</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold font-en tracking-tight drop-shadow">
+              Unit 3: What Are These?
+            </h2>
+            <p class="text-base sm:text-lg text-sky-50 font-medium leading-relaxed">
+              跟著 Abu、Rocky、Mia 和 Edison 搭乘舊金山百年叮噹車（Cable Car），逛逛熱鬧的漁人碼頭市集！一起學會詢問物品名稱、表達喜歡的食物、拼讀 <span class="bg-amber-300 text-slate-900 px-2 py-0.5 rounded-lg font-en font-bold">v- / f-</span> 單字，還要探索水果長在哪裡喔！
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="speakText('What are these? They are oranges. Do you like apples? Yes, I do!')" class="btn-pop px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-base flex items-center gap-2">
+                <span>🔊</span>
+                <span>聽聽本課核心句型</span>
+              </button>
+              <button onclick="switchTab('story')" class="btn-pop px-5 py-3 rounded-2xl bg-white hover:bg-sky-50 text-sky-700 font-extrabold text-base flex items-center gap-2">
+                <span>🚀</span>
+                <span>開始冒險之旅</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Cable Car & Food Preview Card -->
+          <div class="lg:col-span-5 bg-white/95 text-slate-800 rounded-3xl p-5 shadow-xl border-4 border-amber-300">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-bold text-amber-600 text-sm">🎯 本單元學習目標總覽</span>
+              <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-bold">4 節課完整精華</span>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base">
+              <li class="flex items-start gap-2.5 bg-sky-50 p-2.5 rounded-xl">
+                <span class="text-xl">🍎</span>
+                <div>
+                  <strong class="text-sky-800">食物與水果單字：</strong>
+                  <span class="text-slate-600 font-en">apples, bananas, oranges, watermelons, hamburgers, hot dogs, sandwiches</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5 bg-emerald-50 p-2.5 rounded-xl">
+                <span class="text-xl">💬</span>
+                <div>
+                  <strong class="text-emerald-800">核心句型與用語：</strong>
+                  <span class="text-slate-600 font-en">What are these/those? / Do you like...? / Here you are. / How about you?</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5 bg-purple-50 p-2.5 rounded-xl">
+                <span class="text-xl">🔤</span>
+                <div>
+                  <strong class="text-purple-800">字母拼讀 (Phonics)：</strong>
+                  <span class="text-slate-600 font-en">v- (van, vat, vet) & f- (fan, fat, fun)</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5 bg-rose-50 p-2.5 rounded-xl">
+                <span class="text-xl">🌱</span>
+                <div>
+                  <strong class="text-rose-800">跨領域與文法功夫：</strong>
+                  <span class="text-slate-600">水果生長位置（樹上/樹叢/藤蔓）＆指示代名詞 <span class="font-en font-bold">this/that/these/those</span></span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Module Entrance Cards -->
+      <div>
+        <h3 class="text-2xl font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+          <span>🗺️</span>
+          <span>四大互動學習站</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <div onclick="switchTab('story')" class="cursor-pointer group bg-white rounded-3xl p-5 border-4 border-sky-300 hover:border-sky-500 card-shadow transition-all hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-3xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              📖
+            </div>
+            <span class="text-xs font-bold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-full">第一節 Story Time</span>
+            <h4 class="text-xl font-extrabold text-slate-800 mt-2">故事劇場</h4>
+            <p class="text-sm text-slate-600 mt-1">舊金山叮噹車與漁人碼頭海鷗搶食大作戰！內含「誰是記憶王」挖空挑戰。</p>
+            <div class="mt-4 text-sky-600 font-bold text-sm flex items-center gap-1">
+              <span>進入故事</span> <span>→</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div onclick="switchTab('vocab')" class="cursor-pointer group bg-white rounded-3xl p-5 border-4 border-emerald-300 hover:border-emerald-500 card-shadow transition-all hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-3xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              🍔
+            </div>
+            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">第二、三節 Words & Song</span>
+            <h4 class="text-xl font-extrabold text-slate-800 mt-2">單字與句型樂園</h4>
+            <p class="text-sm text-slate-600 mt-1">翻轉單字卡、Sleeping Abu 記憶挑戰、喜好轉盤與單元歌謠挖空歡唱。</p>
+            <div class="mt-4 text-emerald-600 font-bold text-sm flex items-center gap-1">
+              <span>開始練習</span> <span>→</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div onclick="switchTab('phonics')" class="cursor-pointer group bg-white rounded-3xl p-5 border-4 border-purple-300 hover:border-purple-500 card-shadow transition-all hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-purple-100 text-3xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              🚂
+            </div>
+            <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full">第三節 Phonics</span>
+            <h4 class="text-xl font-extrabold text-slate-800 mt-2">自然發音特快車</h4>
+            <p class="text-sm text-slate-600 mt-1">拼讀積木機學習 v- 與 f- 發音、獸醫露營車韻文、以及「打擊魔鬼」聽音遊戲！</p>
+            <div class="mt-4 text-purple-600 font-bold text-sm flex items-center gap-1">
+              <span>啟動列車</span> <span>→</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div onclick="switchTab('discover')" class="cursor-pointer group bg-white rounded-3xl p-5 border-4 border-rose-300 hover:border-rose-500 card-shadow transition-all hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-rose-100 text-3xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+              🥋
+            </div>
+            <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">第四節 Discover & Grammar</span>
+            <h4 class="text-xl font-extrabold text-slate-800 mt-2">自然探索與文法功夫</h4>
+            <p class="text-sm text-slate-600 mt-1">水果長在樹上、樹叢還是藤蔓？跟著 Kung Fu Abu 掌握 this/that/these/those！</p>
+            <div class="mt-4 text-rose-600 font-bold text-sm flex items-center gap-1">
+              <span>挑戰功夫</span> <span>→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: STORY TIME ==================== -->
+    <section id="tab-story" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-sky-300 card-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-bold text-xs">第一節 Story Time • 舊金山漁人碼頭大冒險</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">故事劇場 & 誰是記憶王</h2>
+          </div>
+
+          <!-- Story Interactive Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleStoryTranslation()" id="btn-story-trans" class="btn-pop px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm">
+              🈶 隱藏中文翻譯
+            </button>
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <span class="text-xs font-bold text-slate-500 px-2">記憶王模式:</span>
+              <button onclick="setMemoryKingMode('normal')" id="mk-normal" class="px-2.5 py-1 rounded-lg bg-sky-500 text-white font-bold text-xs">完整顯示</button>
+              <button onclick="setMemoryKingMode('half')" id="mk-half" class="px-2.5 py-1 rounded-lg text-slate-600 hover:bg-white font-bold text-xs">★ 挖空關鍵字</button>
+              <button onclick="setMemoryKingMode('all')" id="mk-all" class="px-2.5 py-1 rounded-lg text-slate-600 hover:bg-white font-bold text-xs">★★★ 挑戰全遮罩</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cultural Context Tip -->
+        <div class="mt-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🚋</span>
+            <div class="text-sm text-amber-950">
+              <strong>文化小導覽（San Francisco 舊金山）：</strong>
+              Abu 他們搭乘著名的「叮噹車 (Cable Car)」經過有 8 個急轉彎的九曲花街 (Lombard Street)，來到熱鬧的漁人碼頭 (Fisherman's Wharf) 39 號碼頭！
+            </div>
+          </div>
+          <button onclick="playFullStory()" class="btn-pop shrink-0 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm flex items-center gap-1.5">
+            <span>▶️</span> <span>全篇故事連播</span>
+          </button>
+        </div>
+
+        <!-- 4 Comic Scenes Grid -->
+        <div id="story-scenes-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Story Comprehension Check (Read and Check) & Literacy Questions -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Read and Check Interactive Quiz -->
+        <div class="bg-white rounded-3xl p-6 border-4 border-emerald-300 card-shadow space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">✅</span>
+            <h3 class="text-xl font-extrabold text-slate-800">課本小測驗：Read and Check</h3>
+          </div>
+          <div class="bg-emerald-50 p-4 rounded-2xl border-2 border-emerald-200 flex items-center justify-between">
+            <p class="font-en font-bold text-lg text-emerald-950">🐻‍❄️ Abu: "Do you like hot dogs?"</p>
+            <button onclick="speakText('Do you like hot dogs?')" class="px-3 py-1.5 bg-emerald-500 text-white rounded-xl font-bold text-sm">🔊 聽問題</button>
+          </div>
+          <p class="text-sm font-bold text-slate-600">根據故事內容，誰會回答 <span class="font-en text-emerald-700">"Yes, I do."</span> 呢？（點擊勾選正確角色）</p>
+
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="toggleReadCheck(0)" id="rc-0" class="p-3 rounded-2xl border-4 border-slate-200 hover:border-emerald-400 flex flex-col items-center gap-2 transition-all bg-slate-50">
+              <span class="text-4xl">👦🏻</span>
+              <span class="font-en font-bold text-slate-800">Teddy</span>
+              <span id="rc-box-0" class="w-7 h-7 rounded-lg border-2 border-slate-400 flex items-center justify-center font-bold text-lg bg-white"></span>
+            </button>
+            <button onclick="toggleReadCheck(1)" id="rc-1" class="p-3 rounded-2xl border-4 border-slate-200 hover:border-emerald-400 flex flex-col items-center gap-2 transition-all bg-slate-50">
+              <span class="text-4xl">🧔🏾</span>
+              <span class="font-en font-bold text-slate-800">Rocky</span>
+              <span id="rc-box-1" class="w-7 h-7 rounded-lg border-2 border-slate-400 flex items-center justify-center font-bold text-lg bg-white"></span>
+            </button>
+            <button onclick="toggleReadCheck(2)" id="rc-2" class="p-3 rounded-2xl border-4 border-slate-200 hover:border-emerald-400 flex flex-col items-center gap-2 transition-all bg-slate-50">
+              <span class="text-4xl">🕊️</span>
+              <span class="font-en font-bold text-slate-800">Seagull (海鷗)</span>
+              <span id="rc-box-2" class="w-7 h-7 rounded-lg border-2 border-slate-400 flex items-center justify-center font-bold text-lg bg-white"></span>
+            </button>
+          </div>
+          <button onclick="verifyReadCheck()" class="btn-pop w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-base">
+            核對答案並領取星星 ⭐
+          </button>
+        </div>
+
+        <!-- Classroom Literacy Discussion Cards -->
+        <div class="bg-white rounded-3xl p-6 border-4 border-amber-300 card-shadow space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">💡</span>
+            <h3 class="text-xl font-extrabold text-slate-800">素養導向動腦時間（點擊看小提示）</h3>
+          </div>
+          <div class="space-y-3">
+            <details class="group bg-amber-50 rounded-2xl p-3.5 border-2 border-amber-200 cursor-pointer">
+              <summary class="font-bold text-amber-950 list-none flex justify-between items-center">
+                <span>1. 為什麼 Rocky 一開始不敢吃 hot dogs？</span>
+                <span class="text-amber-600 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p class="text-sm text-slate-700 mt-2 pt-2 border-t border-amber-200">
+                因為字面上有 "dog"，Rocky 誤以為熱狗是用真正的狗狗做的！後來才知道熱狗是香腸夾麵包喔！
+              </p>
+            </details>
+            <details class="group bg-sky-50 rounded-2xl p-3.5 border-2 border-sky-200 cursor-pointer">
+              <summary class="font-bold text-sky-950 list-none flex justify-between items-center">
+                <span>2. 在海邊看到野生的海鷗，可以餵食牠們嗎？</span>
+                <span class="text-sky-600 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p class="text-sm text-slate-700 mt-2 pt-2 border-t border-sky-200">
+                不可以喔！人類的食物（如漢堡、熱狗）太油太鹹，會影響野生海鷗的健康，也會讓牠們習慣搶人類的食物，造成危險。
+              </p>
+            </details>
+            <details class="group bg-rose-50 rounded-2xl p-3.5 border-2 border-rose-200 cursor-pointer">
+              <summary class="font-bold text-rose-950 list-none flex justify-between items-center">
+                <span>3. 搭乘舊金山叮噹車時要注意什麼安全規則？</span>
+                <span class="text-rose-600 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p class="text-sm text-slate-700 mt-2 pt-2 border-t border-rose-200">
+                手和頭不可以伸出車外，要緊握扶手，並在車輛完全停妥後再上下車！
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VOCABULARY, SENTENCES & SONG ==================== -->
+    <section id="tab-vocab" class="tab-section hidden space-y-8">
+      <!-- Part A: 7 Core Words + Extension Words -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-emerald-300 card-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">第二節 Target Language • 單字記憶卡</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">食物與水果單字（點擊發音 / 翻看複數規則）</h2>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="filterVocab('core')" id="vfilter-core" class="px-4 py-2 rounded-xl bg-emerald-500 text-white font-bold text-sm">7 大核心單字</button>
+            <button onclick="filterVocab('ext')" id="vfilter-ext" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 font-bold text-sm">★ 主題延伸單字</button>
+          </div>
+        </div>
+
+        <div id="vocab-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Plural Rules Quick Reference -->
+        <div class="mt-6 bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200">
+          <h4 class="font-extrabold text-emerald-900 text-sm sm:text-base mb-2">📌 複數名詞變化小教室（為什麼字尾要加 s 或 es？）</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+              <span class="font-bold text-emerald-700 block mb-1">1. 一般可數名詞 + s</span>
+              <span class="font-en">apple → apple<strong class="text-red-500">s</strong> / orange → orange<strong class="text-red-500">s</strong></span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+              <span class="font-bold text-emerald-700 block mb-1">2. 字尾為 s, x, sh, ch + es</span>
+              <span class="font-en">sandwich → sandwich<strong class="text-red-500">es</strong> / peach → peach<strong class="text-red-500">es</strong></span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+              <span class="font-bold text-emerald-700 block mb-1">3. 字尾為「子音 + y」去 y + ies</span>
+              <span class="font-en">blueberr<del>y</del> → blueberr<strong class="text-red-500">ies</strong> / cherr<del>y</del> → cherr<strong class="text-red-500">ies</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-Game: Sleeping Abu Memory Challenge -->
+      <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl p-6 text-white card-shadow border-4 border-indigo-200">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-white/20 font-bold text-xs">🎮 課堂經典遊戲數位版</span>
+            <h3 class="text-2xl font-extrabold mt-1">Sleeping Abu 單字記憶大考驗</h3>
+            <p class="text-sm text-indigo-100 mt-1">當 Abu 睡覺時，螢幕會依序閃現 3～4 張食物圖卡。喊「醒來！」後，請依序點出剛剛看到的單字！</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="sleeping-level" class="px-3 py-2 rounded-xl bg-indigo-800 border border-indigo-300 text-white font-bold text-sm">
+              <option value="3">★ 初級 (記 3 個單字)</option>
+              <option value="4">★★ 進階 (記 4 個單字)</option>
+              <option value="5">★★★ 挑戰 (記 5 個單字)</option>
+            </select>
+            <button onclick="startSleepingAbu()" class="btn-pop px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm">
+              😴 開始遊戲
+            </button>
+          </div>
+        </div>
+
+        <!-- Game Stage -->
+        <div id="sleeping-stage" class="mt-5 bg-white/95 text-slate-800 rounded-2xl p-5 min-h-[160px] flex flex-col items-center justify-center">
+          <p class="text-slate-500 font-bold">點擊上方「開始遊戲」，準備考驗你的瞬間記憶力！</p>
+        </div>
+      </div>
+
+      <!-- Part B & Daily Talk: Interactive Sentence Builder -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Sentence Machine -->
+        <div class="bg-white rounded-3xl p-6 border-4 border-amber-300 card-shadow space-y-4">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">句型造句機</span>
+          <h3 class="text-xl font-extrabold text-slate-800">What are these / those? & Do you like...?</h3>
+
+          <div class="space-y-3 bg-amber-50/70 p-4 rounded-2xl border-2 border-amber-200">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-bold text-slate-600">1. 選擇遠近問句：</label>
+              <select id="sent-demo" onchange="updateSentencePreview()" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-en font-bold text-slate-800">
+                <option value="these">What are these? (這些是什麼？- 近)</option>
+                <option value="those">What are those? (那些是什麼？- 遠)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-bold text-slate-600">2. 選擇食物單字：</label>
+              <select id="sent-food" onchange="updateSentencePreview()" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-en font-bold text-slate-800">
+                <option value="oranges">oranges (柳橙)</option>
+                <option value="apples">apples (蘋果)</option>
+                <option value="bananas">bananas (香蕉)</option>
+                <option value="watermelons">watermelons (西瓜)</option>
+                <option value="hamburgers">hamburgers (漢堡)</option>
+                <option value="hot dogs">hot dogs (熱狗)</option>
+                <option value="sandwiches">sandwiches (三明治)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-bold text-slate-600">3. 你的喜好回答：</label>
+              <select id="sent-like" onchange="updateSentencePreview()" class="px-3 py-1.5 rounded-xl bg-white border-2 border-amber-300 font-en font-bold text-slate-800">
+                <option value="yes">Yes, I do. (是的，我喜歡。)</option>
+                <option value="no">No, I don't. I like bananas. (不，我不喜歡。我喜歡香蕉。)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live Dialogue Preview -->
+          <div id="sentence-output" class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200 space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+          <button onclick="speakSentenceMachine()" class="btn-pop w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-base flex items-center justify-center gap-2">
+            <span>🔊</span> <span>朗讀整組對話</span>
+          </button>
+        </div>
+
+        <!-- Daily Talk & Song -->
+        <div class="bg-white rounded-3xl p-6 border-4 border-pink-300 card-shadow space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 font-bold text-xs">Daily Talk & Song</span>
+            <button onclick="toggleSongCloze()" id="btn-song-cloze" class="px-3 py-1 rounded-xl bg-pink-500 text-white font-bold text-xs">
+              🎵 切換「全能大耳朵」挖空歌詞
+            </button>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-800">日常用語 & 單元歌謠歡唱</h3>
+
+          <!-- Daily Talk Pills -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="speakText('Here you are.')" class="p-3 rounded-2xl bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 text-left transition">
+              <div class="font-en font-extrabold text-pink-700 text-base">🔊 Here you are.</div>
+              <div class="text-xs text-slate-600 mt-0.5">給你。（遞東西給別人時）</div>
+            </button>
+            <button onclick="speakText('How about you?')" class="p-3 rounded-2xl bg-pink-50 hover:bg-pink-100 border-2 border-pink-200 text-left transition">
+              <div class="font-en font-extrabold text-pink-700 text-base">🔊 How about you?</div>
+              <div class="text-xs text-slate-600 mt-0.5">那你呢？（反問對方意見）</div>
+            </button>
+          </div>
+
+          <!-- Song Box -->
+          <div class="bg-gradient-to-br from-amber-50 to-pink-50 rounded-2xl p-4 border-2 border-pink-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-en font-extrabold text-lg text-rose-600">🎶 Song: What Are These?</span>
+              <span class="text-xs text-slate-500 font-bold">Tune: Teddy Bear!</span>
+            </div>
+            <div id="song-lyrics-box" class="font-en text-base sm:text-lg leading-relaxed text-slate-800 space-y-1 bg-white/80 p-3.5 rounded-xl">
+              <!-- Populated by JS -->
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button onclick="playSongMelody()" class="btn-pop flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm flex items-center justify-center gap-1.5">
+                <span>🎹</span> <span>播放旋律節拍</span>
+              </button>
+              <button onclick="speakSongLyrics()" class="btn-pop flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm flex items-center justify-center gap-1.5">
+                <span>🗣️</span> <span>語音朗讀歌詞</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PHONICS ==================== -->
+    <section id="tab-phonics" class="tab-section hidden space-y-8">
+      <!-- Phonics Blending Machine -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-purple-300 card-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">第三節 Phonics • 字母拼讀積木機</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">子音 v- 與 f- 拼讀工坊</h2>
+          </div>
+          <div class="bg-purple-50 border-2 border-purple-200 px-4 py-2 rounded-2xl text-xs sm:text-sm text-purple-900">
+            <strong>👄 發音小提醒：</strong>發 <span class="font-en font-bold">[v]</span> 和 <span class="font-en font-bold">[f]</span> 時，上排牙齒要<strong>輕咬下唇</strong>！<span class="font-en font-bold">v</span> 聲帶會震動（有聲），<span class="font-en font-bold">f</span> 只有氣流（無聲）。
+          </div>
+        </div>
+
+        <!-- Interactive Blocks Builder -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-purple-50/60 p-5 rounded-3xl border-2 border-purple-200">
+          <!-- Step 1: Select Onset -->
+          <div class="lg:col-span-3 space-y-2 text-center">
+            <span class="text-xs font-bold text-purple-700">步驟 1：選擇字首子音</span>
+            <div class="flex justify-center gap-3">
+              <button onclick="selectPhonicsOnset('v')" id="onset-v" class="btn-pop w-20 h-20 rounded-2xl bg-sky-500 text-white font-en font-extrabold text-4xl border-4 border-white ring-4 ring-sky-400">
+                v
+              </button>
+              <button onclick="selectPhonicsOnset('f')" id="onset-f" class="btn-pop w-20 h-20 rounded-2xl bg-emerald-500 text-white font-en font-extrabold text-4xl border-4 border-white">
+                f
+              </button>
+            </div>
+          </div>
+
+          <!-- Plus Sign -->
+          <div class="lg:col-span-1 text-center font-extrabold text-3xl text-purple-400">+</div>
+
+          <!-- Step 2: Select Rime -->
+          <div class="lg:col-span-4 space-y-2 text-center">
+            <span class="text-xs font-bold text-purple-700">步驟 2：選擇母音音組</span>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button onclick="selectPhonicsRime('an')" id="rime-an" class="rime-btn btn-pop px-4 py-3 rounded-2xl bg-amber-400 text-slate-900 font-en font-extrabold text-2xl ring-4 ring-amber-500">-an</button>
+              <button onclick="selectPhonicsRime('at')" id="rime-at" class="rime-btn btn-pop px-4 py-3 rounded-2xl bg-white text-slate-700 font-en font-extrabold text-2xl">-at</button>
+              <button onclick="selectPhonicsRime('et')" id="rime-et" class="rime-btn btn-pop px-4 py-3 rounded-2xl bg-white text-slate-700 font-en font-extrabold text-2xl">-et</button>
+              <button onclick="selectPhonicsRime('un')" id="rime-un" class="rime-btn btn-pop px-4 py-3 rounded-2xl bg-white text-slate-700 font-en font-extrabold text-2xl">-un</button>
+              <button onclick="selectPhonicsRime('ox')" id="rime-ox" class="rime-btn btn-pop px-4 py-3 rounded-2xl bg-white text-slate-700 font-en font-extrabold text-2xl">-ox</button>
+            </div>
+          </div>
+
+          <!-- Equals Sign -->
+          <div class="lg:col-span-1 text-center font-extrabold text-3xl text-purple-400">=</div>
+
+          <!-- Step 3: Combined Result Card -->
+          <div class="lg:col-span-3 bg-white rounded-3xl p-4 border-4 border-purple-400 text-center shadow-md space-y-2">
+            <div id="phonics-emoji" class="text-5xl animate-float">🚐</div>
+            <div id="phonics-word" class="font-en font-extrabold text-4xl tracking-wide">
+              <span class="text-sky-500">v</span><span class="text-amber-500">an</span>
+            </div>
+            <div id="phonics-meaning" class="text-sm font-bold text-slate-600">廂型車</div>
+            <button onclick="playPhonicsBlend()" class="btn-pop w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm">
+              🔊 分段拼讀發音
+            </button>
+          </div>
+        </div>
+
+        <!-- All Phonics Words Quick Grid -->
+        <div class="mt-6">
+          <h4 class="font-extrabold text-slate-700 mb-3">📚 本課拼讀例字與延伸比較字（點擊聽發音）</h4>
+          <div id="phonics-list" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Chant & Whack-a-Block Phonics Game -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Listen and Chant -->
+        <div class="bg-white rounded-3xl p-6 border-4 border-sky-300 card-shadow space-y-4">
+          <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-bold text-xs">Listen and Chant</span>
+          <h3 class="text-xl font-extrabold text-slate-800">字母拼讀韻文：廂型車裡的獸醫</h3>
+          <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200 flex items-center gap-4">
+            <div class="text-5xl">🚐🩺🐻</div>
+            <div class="text-xs sm:text-sm text-slate-600">
+              看圖念韻文：一輛廂型車裡有一位獸醫，獸醫在車裡拿著扇子玩得很開心！
+            </div>
+          </div>
+          <div class="space-y-2.5 font-en text-lg sm:text-xl font-bold">
+            <div onclick="speakText('There is a van.')" class="cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-sky-100 border border-slate-200 flex justify-between items-center">
+              <span>There is a <span class="text-sky-600">v</span>an.</span>
+              <span class="text-sm">🔊</span>
+            </div>
+            <div onclick="speakText('A vet is in the van.')" class="cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-sky-100 border border-slate-200 flex justify-between items-center">
+              <span>A <span class="text-sky-600">v</span>et is in the <span class="text-sky-600">v</span>an.</span>
+              <span class="text-sm">🔊</span>
+            </div>
+            <div onclick="speakText('The vet has fun with a fan in the van.')" class="cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-sky-100 border border-slate-200 flex justify-between items-center">
+              <span>The <span class="text-sky-600">v</span>et has <span class="text-emerald-600">f</span>un with a <span class="text-emerald-600">f</span>an in the <span class="text-sky-600">v</span>an.</span>
+              <span class="text-sm">🔊</span>
+            </div>
+          </div>
+          <button onclick="speakText('There is a van. A vet is in the van. The vet has fun with a fan in the van.')" class="btn-pop w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold">
+            🔊 朗讀完整拼讀韻文
+          </button>
+        </div>
+
+        <!-- Game: 打擊魔鬼 (Listen & Whack v- or f-) -->
+        <div class="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-3xl p-6 text-white card-shadow border-4 border-purple-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-white/20 font-bold text-xs">🎯 聽音辨字遊戲：打擊魔鬼</span>
+              <span class="font-bold text-amber-300">得分: <span id="whack-score">0</span></span>
+            </div>
+            <h3 class="text-2xl font-extrabold mt-2">聽發音，擊倒正確的字首積木！</h3>
+            <p class="text-sm text-purple-100 mt-1">點擊「播放題目發音」，仔細聽字首是 <strong class="font-en text-sky-300">v-</strong> 還是 <strong class="font-en text-emerald-300">f-</strong>，點擊對應積木擊倒它！</p>
+          </div>
+
+          <div id="whack-arena" class="my-5 bg-white/95 text-slate-800 rounded-2xl p-5 text-center space-y-4">
+            <button onclick="playWhackQuestion()" class="btn-pop px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-lg inline-flex items-center gap-2">
+              <span>🔊</span> <span id="whack-prompt-btn">播放題目發音</span>
+            </button>
+            <div class="text-sm font-bold text-slate-500">
+              提示音組：<span id="whack-rime-hint" class="font-en text-2xl text-purple-700 font-extrabold">?</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 max-w-xs mx-auto pt-1">
+              <button onclick="guessWhack('v')" class="btn-pop py-5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-en font-extrabold text-4xl border-4 border-sky-200">
+                v-
+              </button>
+              <button onclick="guessWhack('f')" class="btn-pop py-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-en font-extrabold text-4xl border-4 border-emerald-200">
+                f-
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DISCOVER & KUNG FU ABU ==================== -->
+    <section id="tab-discover" class="tab-section hidden space-y-8">
+      <!-- Part 1: Discover - Where Do Fruits Grow? -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-emerald-300 card-shadow space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">第四節 Discover • 跨領域自然生態 (SDGs 15)</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Where Do Fruits Grow? 水果長在哪裡？</h2>
+          </div>
+          <button onclick="resetFruitSort()" class="btn-pop px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+            🔄 重新分類挑戰
+          </button>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-600">
+          操作方式：先點擊下方待分類的水果卡片（會自動念出英文發音），再點擊它生長的地方：<strong>On Trees (樹上)</strong>、<strong>On Bushes (樹叢上)</strong> 或 <strong>On Vines (藤蔓上)</strong>！
+        </p>
+
+        <!-- Unsorted Fruit Pool -->
+        <div id="fruit-pool" class="bg-amber-50 p-4 rounded-2xl border-2 border-dashed border-amber-400 flex flex-wrap gap-2.5 min-h-[76px] items-center justify-center">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 3 Habitat Buckets -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- On Trees -->
+          <div onclick="placeFruitInBucket('trees')" class="cursor-pointer rounded-3xl bg-gradient-to-b from-green-50 to-emerald-100 p-4 border-4 border-emerald-400 hover:border-emerald-600 transition min-h-[200px] flex flex-col">
+            <div class="flex items-center justify-between border-b-2 border-emerald-200 pb-2 mb-3">
+              <div>
+                <h4 class="font-en font-extrabold text-xl text-emerald-900">🌳 On Trees</h4>
+                <span class="text-xs font-bold text-emerald-700">長在樹上（如蘋果、柳橙、香蕉）</span>
+              </div>
+              <button onclick="event.stopPropagation(); speakText('On Trees')" class="px-2.5 py-1 bg-white rounded-lg text-xs font-bold text-emerald-700 shadow-sm">🔊</button>
+            </div>
+            <div id="bucket-trees" class="flex flex-wrap gap-2 flex-1 content-start"></div>
+          </div>
+
+          <!-- On Bushes -->
+          <div onclick="placeFruitInBucket('bushes')" class="cursor-pointer rounded-3xl bg-gradient-to-b from-teal-50 to-cyan-100 p-4 border-4 border-teal-400 hover:border-teal-600 transition min-h-[200px] flex flex-col">
+            <div class="flex items-center justify-between border-b-2 border-teal-200 pb-2 mb-3">
+              <div>
+                <h4 class="font-en font-extrabold text-xl text-teal-900">🌿 On Bushes</h4>
+                <span class="text-xs font-bold text-teal-700">長在矮樹叢上（如藍莓、蔓越莓）</span>
+              </div>
+              <button onclick="event.stopPropagation(); speakText('On Bushes')" class="px-2.5 py-1 bg-white rounded-lg text-xs font-bold text-teal-700 shadow-sm">🔊</button>
+            </div>
+            <div id="bucket-bushes" class="flex flex-wrap gap-2 flex-1 content-start"></div>
+          </div>
+
+          <!-- On Vines -->
+          <div onclick="placeFruitInBucket('vines')" class="cursor-pointer rounded-3xl bg-gradient-to-b from-lime-50 to-yellow-100 p-4 border-4 border-lime-500 hover:border-lime-600 transition min-h-[200px] flex flex-col">
+            <div class="flex items-center justify-between border-b-2 border-lime-200 pb-2 mb-3">
+              <div>
+                <h4 class="font-en font-extrabold text-xl text-lime-900">🍇 On Vines</h4>
+                <span class="text-xs font-bold text-lime-700">長在藤蔓上（如葡萄、西瓜、奇異果）</span>
+              </div>
+              <button onclick="event.stopPropagation(); speakText('On Vines')" class="px-2.5 py-1 bg-white rounded-lg text-xs font-bold text-lime-700 shadow-sm">🔊</button>
+            </div>
+            <div id="bucket-vines" class="flex flex-wrap gap-2 flex-1 content-start"></div>
+          </div>
+        </div>
+
+        <!-- Taiwan Seasonal Fruits Info -->
+        <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200">
+          <h4 class="font-extrabold text-sky-900 text-sm sm:text-base mb-2">🇹🇼 臺灣在地當季水果小百科</h4>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+            <div class="bg-white p-2.5 rounded-xl border border-sky-200"><strong>🌸 春季：</strong>梅子 plums、草莓 strawberries、楊桃 starfruits</div>
+            <div class="bg-white p-2.5 rounded-xl border border-sky-200"><strong>☀️ 夏季：</strong>芒果 mangoes、西瓜 watermelons、鳳梨 pineapples、荔枝 lychees</div>
+            <div class="bg-white p-2.5 rounded-xl border border-sky-200"><strong>🍂 秋冬：</strong>柳橙 oranges、葡萄 grapes、文旦 pomelos、蘋果 apples</div>
+            <div class="bg-white p-2.5 rounded-xl border border-sky-200"><strong>🌈 四季皆有：</strong>芭樂 guavas、香蕉 bananas、木瓜 papayas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2: Kung Fu Abu Grammar Simulator & Your Turn Quiz -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-rose-300 card-shadow space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">第四節 Kung Fu Abu • 英語小提醒</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">這或那？指示代名詞 (this / that / these / those)</h2>
+          </div>
+          <div class="bg-amber-100 border-2 border-amber-400 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-amber-950">
+            🥋 口訣：<span class="font-en text-rose-600">this, that</span> 指一個，<span class="font-en text-rose-600">these, those</span> 很多個；<span class="font-en text-sky-600">this, these</span> 離我近，<span class="font-en text-purple-600">that, those</span> 離我遠！
+          </div>
+        </div>
+
+        <!-- Interactive Grammar Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-rose-50/60 p-5 rounded-3xl border-2 border-rose-200">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700 mb-1.5">1. 選擇數量（單數 vs 複數）：</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setKungFuState('qty', 'one')" id="kf-one" class="py-2.5 rounded-xl bg-rose-500 text-white font-bold text-sm">🍎 一個 (單數)</button>
+                <button onclick="setKungFuState('qty', 'many')" id="kf-many" class="py-2.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-bold text-sm">🍎🍎🍎 很多個 (複數)</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700 mb-1.5">2. 選擇距離（離我近 vs 離我遠）：</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setKungFuState('dist', 'near')" id="kf-near" class="py-2.5 rounded-xl bg-sky-500 text-white font-bold text-sm">👇 離我近 (Near)</button>
+                <button onclick="setKungFuState('dist', 'far')" id="kf-far" class="py-2.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-bold text-sm">👉 離我遠 (Far)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Stage & Live Formula -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-5 border-4 border-rose-300 shadow-sm space-y-4">
+            <div class="flex items-center justify-between bg-slate-100 rounded-2xl p-4 relative overflow-hidden">
+              <div class="flex items-center gap-2 z-10">
+                <span class="text-4xl">👧🏻</span>
+                <span class="text-xs font-bold bg-white px-2 py-1 rounded-lg shadow-sm">我 (Me)</span>
+              </div>
+              <div id="kf-arrow" class="flex-1 mx-3 border-b-4 border-dashed border-sky-400 relative flex items-center justify-center transition-all duration-300">
+                <span id="kf-dist-label" class="bg-sky-100 text-sky-800 text-xs font-bold px-2 py-0.5 rounded-full -mt-6">離我近</span>
+              </div>
+              <div id="kf-items-display" class="text-4xl z-10 transition-all duration-300">
+                🍎
+              </div>
+            </div>
+
+            <div id="kf-sentence-box" class="text-center space-y-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Your Turn! Interactive Practice -->
+        <div class="bg-sky-50 rounded-3xl p-5 border-2 border-sky-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-extrabold text-sky-950">✍️ Your Turn! Look and Circle 闖關練習</h3>
+            <button onclick="checkKungFuQuiz()" class="btn-pop px-5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm">
+              批改練習題 ⭐
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Q1 -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-sky-500 text-white font-bold flex items-center justify-center text-sm">1</span>
+                <span class="text-3xl">👈 🌭</span>
+                <span class="text-xs font-bold bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">短箭頭（離我近、1 個熱狗）</span>
+              </div>
+              <div class="font-en font-bold text-lg space-y-2 pl-2">
+                <div>
+                  What's (
+                  <button onclick="selectKfQuiz(1, 'word', 'this')" id="kfq1-this" class="px-2.5 py-0.5 rounded-lg border-2 border-slate-300 hover:border-rose-400">this</button> /
+                  <button onclick="selectKfQuiz(1, 'word', 'that')" id="kfq1-that" class="px-2.5 py-0.5 rounded-lg border-2 border-slate-300 hover:border-rose-400">that</button>
+                  )?
+                </div>
+                <div>
+                  (
+                  <button onclick="selectKfQuiz(1, 'be', 'Its')" id="kfq1-Its" class="px-2.5 py-0.5 rounded-lg border-2 border-slate-300 hover:border-rose-400">It's</button> /
+                  <button onclick="selectKfQuiz(1, 'be', 'Theyre')" id="kfq1-Theyre" class="px-2.5 py-0.5 rounded-lg border-2 border-slate-300 hover:border-rose-400">They're</button>
+                  ) a hot dog.
+                </div>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-sky-500 text-white font-bold flex items-center justify-center text-sm">2</span>
+                <span class="text-3xl">👉 🍊🍊</span>
+                <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full">長箭頭（離我遠、2 顆柳橙）</span>
+              </div>
+              <div class="font-en font-bold text-lg space-y-2 pl-2">
+                <div>
+                  What are (
+                  <button onclick="selectKfQuiz(2, 'word', 'these')" id="kfq2-these" class="px-2.5 py-0.5 rounded-lg border-2 border-slate-300 hover:border-rose-400">these</button> /
+                  <button onclick="selectKfQuiz(2, 'word', 'those')" id="kfq2-those" class="px-2.5 py-0.5 rounded-lg border-2 border-slate-300 hover:border-rose-400">those</button>
+                  )?
+                </div>
+                <div>
+                  (
+                  <button onclick="selectKfQuiz(2, 'be', 'Its')" id="kfq2-Its" class="px-2.5 py-0.5 rounded-lg border-2 border-slate-300 hover:border-rose-400">It's</button> /
+                  <button onclick="selectKfQuiz(2, 'be', 'Theyre')" id="kfq2-Theyre" class="px-2.5 py-0.5 rounded-lg border-2 border-slate-300 hover:border-rose-400">They're</button>
+                  ) oranges.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t-2 border-amber-200 py-4 px-4 text-center text-xs sm:text-sm text-slate-500">
+    <p>國小英語 HWG 3 • Unit 3: What Are These? 互動數位學習網 ｜ 支援 Web Speech 英語語音朗讀與課堂白板互動</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // --- Global State & Utilities ---
+    let stars = 0;
+    let showStoryTranslation = true;
+    let memoryKingMode = 'normal'; // 'normal' | 'half' | 'all'
+    let readCheckSelections = [false, false, false];
+    let currentVocabFilter = 'core';
+    let songClozeMode = false;
+
+    // Audio Context for Sound Effects & Melody
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.2, type = 'sine', delay = 0) {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {
+        console.warn('Audio playback skipped:', e);
+      }
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.12, 'triangle', 0);    // C5
+      playTone(659.25, 0.12, 'triangle', 0.1);  // E5
+      playTone(783.99, 0.25, 'triangle', 0.2);  // G5
+    }
+
+    function playErrorSound() {
+      playTone(220, 0.2, 'sawtooth', 0);
+      playTone(185, 0.25, 'sawtooth', 0.15);
+    }
+
+    // Web Speech API (TTS)
+    function speakText(text, rate = 0.92) {
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️', '您的瀏覽器不支援語音朗讀功能');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function addStars(amount, reason = '') {
+      stars += amount;
+      document.getElementById('star-count').textContent = stars;
+      playSuccessSound();
+      if (reason) {
+        showToast('⭐', `${reason} (+${amount} 顆星星)`);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(icon, msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // --- Tab Navigation ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-slate-900', 'shadow-sm');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const activeBtn = document.getElementById(`nav-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+        activeBtn.classList.add('bg-amber-400', 'text-slate-900', 'shadow-sm');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Teacher Classroom Toolkit ---
+    function toggleTeacherBar() {
+      const bar = document.getElementById('teacher-toolbar');
+      bar.classList.toggle('hidden');
+    }
+
+    let teamScores = { a: 0, b: 0 };
+    function updateTeamScore(team, delta) {
+      teamScores[team] = Math.max(0, teamScores[team] + delta);
+      document.getElementById(`score-${team}`).textContent = teamScores[team];
+      if (delta > 0) playTone(660, 0.1, 'sine');
+    }
+
+    let timerSeconds = 60;
+    let timerInterval = null;
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+    function setTimer(sec) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timer-btn').textContent = '開始';
+      timerSeconds = sec;
+      renderTimer();
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '繼續';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 60;
+        btn.textContent = '暫停';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          renderTimer();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = '開始';
+            playErrorSound();
+            showToast('⏰', '時間到囉！Time is up!');
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      setTimer(60);
+    }
+
+    function pickLuckyStudent() {
+      const max = parseInt(document.getElementById('max-students').value) || 30;
+      const resEl = document.getElementById('lucky-result');
+      let count = 0;
+      const roll = setInterval(() => {
+        resEl.textContent = Math.floor(Math.random() * max) + 1;
+        playTone(440 + count * 30, 0.05, 'triangle');
+        count++;
+        if (count > 10) {
+          clearInterval(roll);
+          const finalNum = Math.floor(Math.random() * max) + 1;
+          resEl.textContent = `${finalNum} 號`;
+          playSuccessSound();
+        }
+      }, 60);
+    }
+
+    // ==================== MODULE 1: STORY TIME DATA & LOGIC ====================
+    const storyScenes = [
+      {
+        id: 1,
+        title: '場景 1：舊金山九曲花街與叮噹車',
+        illustration: '🚋🌸👦🏼👧🏼',
+        bgClass: 'from-sky-50 to-blue-100',
+        borderClass: 'border-sky-300',
+        lines: [
+          { speaker: 'Edison', avatar: '👦🏼', en: 'Are you tired?', zh: '你累了嗎？', keywords: ['tired'] },
+          { speaker: 'Teddy', avatar: '👦🏻', en: 'Yes, I am!', zh: '是的，我很累！', keywords: ['Yes'] },
+          { speaker: 'Edison', avatar: '👦🏼', en: 'Watch out!', zh: '小心！（叮噹車來了！）', keywords: ['Watch out'] },
+          { speaker: 'Mia', avatar: '👧🏼', en: 'Come on!', zh: '快點過來吧！', keywords: ['Come on'] }
+        ]
+      },
+      {
+        id: 2,
+        title: '場景 2：漁人碼頭熱狗攤',
+        illustration: '🌭🧔🏾👦🏻',
+        bgClass: 'from-amber-50 to-orange-100',
+        borderClass: 'border-amber-300',
+        lines: [
+          { speaker: 'Rocky', avatar: '🧔🏾', en: 'What are those?', zh: '那些是什麼？（遠處的熱狗）', keywords: ['those'] },
+          { speaker: 'Teddy', avatar: '👦🏻', en: "Oh, they're hot dogs.", zh: '喔，牠們是熱狗。', keywords: ['hot dogs'] },
+          { speaker: 'Teddy', avatar: '👦🏻', en: 'Do you like hot dogs? Here you are.', zh: '你喜歡熱狗嗎？給你。', keywords: ['hot dogs', 'Here you are'] },
+          { speaker: 'Rocky', avatar: '🧔🏾', en: "No, I don't. How about you?", zh: '不，我不喜歡（以為是真狗！）。那你呢？', keywords: ["don't", 'How about you'] },
+          { speaker: 'Teddy', avatar: '👦🏻', en: 'Yes, I do.', zh: '是的，我喜歡。', keywords: ['Yes'] }
+        ]
+      },
+      {
+        id: 3,
+        title: '場景 3：碼頭水果攤買柳橙',
+        illustration: '🍊🐻‍❄️🧑‍🌾',
+        bgClass: 'from-orange-50 to-yellow-100',
+        borderClass: 'border-orange-300',
+        lines: [
+          { speaker: 'Abu', avatar: '🐻‍❄️', en: 'What are these?', zh: '這些是什麼？（近處的柳橙）', keywords: ['these'] },
+          { speaker: 'Vendor', avatar: '🧑‍🌾', en: "They're oranges. Do you like oranges?", zh: '它們是柳橙。你喜歡柳橙嗎？', keywords: ['oranges'] },
+          { speaker: 'Abu', avatar: '🐻‍❄️', en: 'Yes, I do. Yummy!', zh: '是的，我喜歡。真美味！', keywords: ['oranges', 'Yummy'] }
+        ]
+      },
+      {
+        id: 4,
+        title: '場景 4：海鷗搶食大作戰！',
+        illustration: '🕊️🍔🌭💥',
+        bgClass: 'from-rose-50 to-pink-100',
+        borderClass: 'border-rose-300',
+        lines: [
+          { speaker: 'Rocky', avatar: '🧔🏾', en: 'Oh, no! My hamburger!', zh: '噢，不！我的漢堡！（被海鷗叼走了）', keywords: ['hamburger'] },
+          { speaker: 'Teddy', avatar: '👦🏻', en: "Hey! That's my hot dog!", zh: '嘿！那是我的熱狗！', keywords: ['hot dog'] },
+          { speaker: 'Abu', avatar: '🐻‍❄️', en: 'Oops, sorry!', zh: '哎呀，抱歉！（海鷗撞到跑過來的 Abu）', keywords: ['sorry'] }
+        ]
+      }
+    ];
+
+    function formatStoryText(line) {
+      if (memoryKingMode === 'normal') {
+        return line.en;
+      }
+      if (memoryKingMode === 'all') {
+        return `<span onclick="event.stopPropagation(); this.innerHTML='${line.en.replace(/'/g, "\\'")}'; speakText('${line.en.replace(/'/g, "\\'")}')" class="inline-block bg-slate-800 text-amber-300 px-3 py-0.5 rounded-lg text-sm cursor-pointer hover:bg-slate-700" title="點擊偷看並發音">🙈 點擊背誦並核對</span>`;
+      }
+      // 'half' mode: mask keywords
+      let masked = line.en;
+      line.keywords.forEach(kw => {
+        const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`\\b${escaped}\\b`, 'gi');
+        masked = masked.replace(regex, `<span onclick="event.stopPropagation(); this.outerHTML='<strong class=\\'text-rose-600 underline\\'>${kw}</strong>'" class="inline-block bg-amber-300 text-amber-900 px-2 py-0.2 rounded font-bold cursor-pointer hover:bg-amber-400" title="點擊揭曉單字">____</span>`);
+      });
+      return masked;
+    }
+
+    function renderStoryScenes() {
+      const container = document.getElementById('story-scenes-container');
+      container.innerHTML = storyScenes.map(scene => `
+        <div class="rounded-3xl bg-gradient-to-b ${scene.bgClass} p-5 border-4 ${scene.borderClass} flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-white/70 pb-2.5">
+            <h3 class="font-extrabold text-slate-800 text-base sm:text-lg">${scene.title}</h3>
+            <span class="text-2xl sm:text-3xl bg-white/80 px-3 py-1 rounded-2xl shadow-sm">${scene.illustration}</span>
+          </div>
+          <div class="space-y-2.5 flex-1">
+            ${scene.lines.map(line => `
+              <div onclick="speakText('${line.en.replace(/'/g, "\\'")}')" class="cursor-pointer bg-white/95 hover:bg-white p-3 rounded-2xl shadow-sm border border-slate-200/80 transition flex items-start gap-2.5 group">
+                <span class="text-2xl shrink-0 mt-0.5">${line.avatar}</span>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-sky-700 font-en">${line.speaker}</span>
+                    <span class="text-xs text-slate-400 group-hover:text-sky-600">🔊 點擊朗讀</span>
+                  </div>
+                  <div class="font-en font-bold text-slate-900 text-base sm:text-lg leading-snug mt-0.5">
+                    ${formatStoryText(line)}
+                  </div>
+                  ${showStoryTranslation ? `<div class="text-xs sm:text-sm text-slate-500 mt-1">${line.zh}</div>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleStoryTranslation() {
+      showStoryTranslation = !showStoryTranslation;
+      document.getElementById('btn-story-trans').textContent = showStoryTranslation ? '🈶 隱藏中文翻譯' : '🈶 顯示中文翻譯';
+      renderStoryScenes();
+    }
+
+    function setMemoryKingMode(mode) {
+      memoryKingMode = mode;
+      ['normal', 'half', 'all'].forEach(m => {
+        const btn = document.getElementById(`mk-${m}`);
+        if (m === mode) {
+          btn.classList.add('bg-sky-500', 'text-white');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-sky-500', 'text-white');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      renderStoryScenes();
+    }
+
+    function playFullStory() {
+      const fullText = storyScenes.flatMap(s => s.lines.map(l => l.en)).join(' ');
+      speakText(fullText, 0.9);
+      showToast('🎧', '正在播放完整故事對話...');
+    }
+
+    function toggleReadCheck(idx) {
+      readCheckSelections[idx] = !readCheckSelections[idx];
+      const box = document.getElementById(`rc-box-${idx}`);
+      const card = document.getElementById(`rc-${idx}`);
+      if (readCheckSelections[idx]) {
+        box.textContent = '✔';
+        box.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        card.classList.add('border-emerald-500', 'bg-emerald-50');
+      } else {
+        box.textContent = '';
+        box.classList.remove('bg-emerald-500', 'text-white', 'border-emerald-600');
+        card.classList.remove('border-emerald-500', 'bg-emerald-50');
+      }
+    }
+
+    function verifyReadCheck() {
+      // Correct answers: Teddy (0) and Seagull (2). Rocky (1) says No, I don't.
+      if (readCheckSelections[0] && !readCheckSelections[1] && readCheckSelections[2]) {
+        addStars(2, '完全答對！Teddy 和貪吃的海鷗都喜歡熱狗！');
+      } else {
+        playErrorSound();
+        showToast('💡', '再想想看！Rocky 以為熱狗是真狗所以說 No，誰把熱狗吃掉了呢？');
+      }
+    }
+
+    // ==================== MODULE 2: VOCABULARY, GAME, SENTENCES & SONG ====================
+    const vocabItems = [
+      { id: 1, word: 'apples', singular: 'apple', zh: '蘋果', emoji: '🍎', rule: '一般名詞 + s', type: 'core' },
+      { id: 2, word: 'hamburgers', singular: 'hamburger', zh: '漢堡', emoji: '🍔', rule: '一般名詞 + s', type: 'core' },
+      { id: 3, word: 'watermelons', singular: 'watermelon', zh: '西瓜', emoji: '🍉', rule: '一般名詞 + s', type: 'core' },
+      { id: 4, word: 'bananas', singular: 'banana', zh: '香蕉', emoji: '🍌', rule: '一般名詞 + s', type: 'core' },
+      { id: 5, word: 'sandwiches', singular: 'sandwich', zh: '三明治', emoji: '🥪', rule: '字尾 ch + es', type: 'core' },
+      { id: 6, word: 'oranges', singular: 'orange', zh: '柳橙', emoji: '🍊', rule: '一般名詞 + s', type: 'core' },
+      { id: 7, word: 'hot dogs', singular: 'hot dog', zh: '熱狗', emoji: '🌭', rule: '一般名詞 + s', type: 'core' },
+      // Extension Words from Teacher's Manual
+      { id: 8, word: 'peaches', singular: 'peach', zh: '水蜜桃', emoji: '🍑', rule: '字尾 ch + es', type: 'ext' },
+      { id: 9, word: 'tomatoes', singular: 'tomato', zh: '番茄', emoji: '🍅', rule: '字尾 o + es', type: 'ext' },
+      { id: 10, word: 'papayas', singular: 'papaya', zh: '木瓜', emoji: '🥭', rule: '母音+y 直接 + s', type: 'ext' },
+      { id: 11, word: 'guavas', singular: 'guava', zh: '芭樂', emoji: '🍐', rule: '一般名詞 + s', type: 'ext' },
+      { id: 12, word: 'blueberries', singular: 'blueberry', zh: '藍莓', emoji: '🫐', rule: '子音+y 去 y + ies', type: 'ext' },
+      { id: 13, word: 'cherries', singular: 'cherry', zh: '櫻桃', emoji: '🍒', rule: '子音+y 去 y + ies', type: 'ext' }
+    ];
+
+    function filterVocab(type) {
+      currentVocabFilter = type;
+      document.getElementById('vfilter-core').className = type === 'core'
+        ? 'px-4 py-2 rounded-xl bg-emerald-500 text-white font-bold text-sm'
+        : 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 font-bold text-sm';
+      document.getElementById('vfilter-ext').className = type === 'ext'
+        ? 'px-4 py-2 rounded-xl bg-emerald-500 text-white font-bold text-sm'
+        : 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 font-bold text-sm';
+      renderVocabGrid();
+    }
+
+    function renderVocabGrid() {
+      const list = vocabItems.filter(v => v.type === currentVocabFilter);
+      const grid = document.getElementById('vocab-grid');
+      grid.innerHTML = list.map(item => `
+        <div onclick="this.classList.toggle('flipped'); speakText('${item.word}')" class="flip-card h-48 cursor-pointer select-none">
+          <div class="flip-card-inner relative w-full h-full">
+            <!-- Front -->
+            <div class="flip-card-front absolute inset-0 rounded-3xl bg-gradient-to-b from-white to-emerald-50 border-4 border-emerald-300 p-4 flex flex-col items-center justify-between shadow-sm hover:border-emerald-500">
+              <div class="w-full flex justify-between items-center text-xs font-bold text-emerald-700">
+                <span class="bg-emerald-100 px-2 py-0.5 rounded-full">#${item.id}</span>
+                <span>🔊 點擊發音/翻面</span>
+              </div>
+              <div class="text-5xl sm:text-6xl animate-wobble">${item.emoji}</div>
+              <div class="font-en font-extrabold text-xl sm:text-2xl text-slate-800">${item.word}</div>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back absolute inset-0 rounded-3xl bg-emerald-600 text-white border-4 border-emerald-300 p-4 flex flex-col items-center justify-center text-center space-y-1.5">
+              <div class="text-3xl">${item.emoji}</div>
+              <div class="text-xl font-extrabold">${item.zh}</div>
+              <div class="text-xs bg-emerald-800/80 px-2.5 py-1 rounded-full font-en">
+                單數: ${item.singular}
+              </div>
+              <div class="text-xs text-amber-200 font-bold">
+                規則：${item.rule}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- Sleeping Abu Memory Game ---
+    let sleepingSequence = [];
+    let sleepingUserClicks = [];
+    let sleepingCanClick = false;
+
+    function startSleepingAbu() {
+      const level = parseInt(document.getElementById('sleeping-level').value) || 3;
+      const coreWords = vocabItems.filter(v => v.type === 'core');
+      const shuffled = [...coreWords].sort(() => Math.random() - 0.5);
+      sleepingSequence = shuffled.slice(0, level);
+      sleepingUserClicks = [];
+      sleepingCanClick = false;
+
+      const stage = document.getElementById('sleeping-stage');
+      stage.innerHTML = `
+        <div class="text-center space-y-2">
+          <div class="text-3xl">😴 趴下睡覺中... 睜大眼睛記住順序喔！</div>
+          <div id="sleeping-flash" class="h-28 flex items-center justify-center text-6xl font-en font-extrabold text-indigo-700">
+            準備...
+          </div>
+        </div>
+      `;
+
+      let idx = 0;
+      const flashInterval = setInterval(() => {
+        const flashEl = document.getElementById('sleeping-flash');
+        if (!flashEl) {
+          clearInterval(flashInterval);
+          return;
+        }
+        if (idx < sleepingSequence.length) {
+          const item = sleepingSequence[idx];
+          flashEl.innerHTML = `<div class="flex flex-col items-center animate-bounce"><span>${item.emoji}</span><span class="text-2xl mt-1">${item.word}</span></div>`;
+          speakText(item.word, 1.0);
+          idx++;
+        } else {
+          clearInterval(flashInterval);
+          sleepingCanClick = true;
+          renderSleepingPickBoard();
+        }
+      }, 1350);
+    }
+
+    function renderSleepingPickBoard() {
+      const stage = document.getElementById('sleeping-stage');
+      const coreWords = vocabItems.filter(v => v.type === 'core');
+      stage.innerHTML = `
+        <div class="w-full space-y-3 text-center">
+          <div class="font-extrabold text-lg text-indigo-800">⏰ 醒來囉！請依序點出剛剛出現的 ${sleepingSequence.length} 個單字：</div>
+          <div id="sleeping-progress" class="flex justify-center gap-2 min-h-[36px]">
+            ${sleepingSequence.map((_, i) => `<span class="px-3 py-1 rounded-xl bg-slate-200 text-slate-600 font-bold text-sm">第 ${i + 1} 個</span>`).join('')}
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+            ${coreWords.map(item => `
+              <button onclick="handleSleepingPick('${item.word}', '${item.emoji}')" class="btn-pop px-3.5 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 flex items-center gap-2 font-en font-bold text-slate-800">
+                <span class="text-2xl">${item.emoji}</span>
+                <span>${item.word}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSleepingPick(word, emoji) {
+      if (!sleepingCanClick) return;
+      speakText(word);
+      const expected = sleepingSequence[sleepingUserClicks.length];
+      if (word === expected.word) {
+        sleepingUserClicks.push(word);
+        const progEl = document.getElementById('sleeping-progress');
+        progEl.children[sleepingUserClicks.length - 1].outerHTML = `<span class="px-3 py-1 rounded-xl bg-emerald-500 text-white font-en font-bold text-sm">${emoji} ${word}</span>`;
+        if (sleepingUserClicks.length === sleepingSequence.length) {
+          sleepingCanClick = false;
+          addStars(2, '記憶力超強！Sleeping Abu 挑戰成功！');
+        }
+      } else {
+        sleepingCanClick = false;
+        playErrorSound();
+        showToast('😅', `順序不對喔！正確是 ${expected.word}，再試一次吧！`);
+      }
+    }
+
+    // --- Sentence Machine ---
+    function updateSentencePreview() {
+      const demo = document.getElementById('sent-demo').value;
+      const food = document.getElementById('sent-food').value;
+      const like = document.getElementById('sent-like').value;
+      const answerLike = like === 'yes' ? 'Yes, I do.' : "No, I don't. I like bananas.";
+
+      document.getElementById('sentence-output').innerHTML = `
+        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-sky-200">
+          <span class="font-en font-bold text-slate-800">👦🏻 A: What are <strong class="text-sky-600">${demo}</strong>?</span>
+          <button onclick="speakText('What are ${demo}?')" class="text-xs bg-sky-100 text-sky-700 px-2 py-1 rounded-lg font-bold">🔊</button>
+        </div>
+        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-sky-200">
+          <span class="font-en font-bold text-slate-800">👧🏼 B: They're <strong class="text-emerald-600">${food}</strong>.</span>
+          <button onclick="speakText('They are ${food}.')" class="text-xs bg-sky-100 text-sky-700 px-2 py-1 rounded-lg font-bold">🔊</button>
+        </div>
+        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-sky-200">
+          <span class="font-en font-bold text-slate-800">👦🏻 A: Do you like <strong class="text-emerald-600">${food}</strong>?</span>
+          <button onclick="speakText('Do you like ${food}?')" class="text-xs bg-sky-100 text-sky-700 px-2 py-1 rounded-lg font-bold">🔊</button>
+        </div>
+        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-sky-200">
+          <span class="font-en font-bold text-rose-600">👧🏼 B: ${answerLike}</span>
+          <button onclick="speakText('${answerLike.replace(/'/g, "\\'")}')" class="text-xs bg-sky-100 text-sky-700 px-2 py-1 rounded-lg font-bold">🔊</button>
+        </div>
+      `;
+    }
+
+    function speakSentenceMachine() {
+      const demo = document.getElementById('sent-demo').value;
+      const food = document.getElementById('sent-food').value;
+      const like = document.getElementById('sent-like').value;
+      const answerLike = like === 'yes' ? 'Yes, I do.' : "No, I don't. I like bananas.";
+      speakText(`What are ${demo}? They're ${food}. Do you like ${food}? ${answerLike}`);
+    }
+
+    // --- Song & Cloze Mode ---
+    const songLines = [
+      { full: 'What are these? What are these?', cloze: 'What are ____? What are these?', ans: 'these' },
+      { full: "They're apples.", cloze: "They're ____.", ans: 'apples' },
+      { full: 'What are those? What are those?', cloze: 'What are ____? What are those?', ans: 'those' },
+      { full: "They're hot dogs.", cloze: "They're ____.", ans: 'hot dogs' },
+      { full: 'What are those? What are those?', cloze: 'What are those? What are those?', ans: '' },
+      { full: "They're hamburgers.", cloze: "They're ____.", ans: 'hamburgers' },
+      { full: 'Do you like hamburgers?', cloze: 'Do you ____ hamburgers?', ans: 'like' },
+      { full: 'Yes, I do.', cloze: 'Yes, I do.', ans: '' }
+    ];
+
+    function renderSongLyrics() {
+      const box = document.getElementById('song-lyrics-box');
+      if (!songClozeMode) {
+        box.innerHTML = songLines.map(l => `<div>${l.full}</div>`).join('');
+      } else {
+        box.innerHTML = songLines.map(l => {
+          if (!l.ans) return `<div>${l.full}</div>`;
+          const html = l.cloze.replace('____', `<button onclick="this.outerHTML='<strong class=\\'text-rose-600 underline\\'>${l.ans}</strong>'; speakText('${l.ans}')" class="px-2.5 py-0.2 bg-amber-300 text-amber-900 rounded font-bold text-sm hover:bg-amber-400">____ (點我)</button>`);
+          return `<div>${html}</div>`;
+        }).join('');
+      }
+    }
+
+    function toggleSongCloze() {
+      songClozeMode = !songClozeMode;
+      document.getElementById('btn-song-cloze').textContent = songClozeMode ? '🎵 顯示完整歌詞' : '🎵 切換「全能大耳朵」挖空歌詞';
+      renderSongLyrics();
+    }
+
+    function playSongMelody() {
+      // Tune: Teddy Bear! Teddy Bear! (G-G-E-G-G-E / G-A-G-E-D)
+      const notes = [
+        { f: 392.00, t: 0.0, d: 0.25 }, // G4
+        { f: 392.00, t: 0.3, d: 0.25 }, // G4
+        { f: 329.63, t: 0.6, d: 0.25 }, // E4
+        { f: 392.00, t: 0.9, d: 0.25 }, // G4
+        { f: 392.00, t: 1.2, d: 0.25 }, // G4
+        { f: 329.63, t: 1.5, d: 0.45 }, // E4
+        { f: 392.00, t: 2.1, d: 0.25 }, // G4
+        { f: 440.00, t: 2.4, d: 0.25 }, // A4
+        { f: 392.00, t: 2.7, d: 0.25 }, // G4
+        { f: 329.63, t: 3.0, d: 0.25 }, // E4
+        { f: 293.66, t: 3.3, d: 0.55 }  // D4
+      ];
+      notes.forEach(n => playTone(n.f, n.d, 'triangle', n.t));
+      showToast('🎶', '跟著 Teddy Bear 節奏一起唱吧！');
+    }
+
+    function speakSongLyrics() {
+      speakText(songLines.map(l => l.full).join(' '), 0.9);
+    }
+
+    // ==================== MODULE 3: PHONICS ====================
+    let currentOnset = 'v';
+    let currentRime = 'an';
+
+    const phonicsDictionary = {
+      'van': { emoji: '🚐', zh: '廂型車', isCore: true },
+      'vat': { emoji: '🛢️', zh: '大木桶 / 大缸', isCore: true },
+      'vet': { emoji: '🩺', zh: '獸醫', isCore: true },
+      'vun': { emoji: '✨', zh: '拼讀練習字 (v-un)', isCore: false },
+      'vox': { emoji: '🗣️', zh: '聲音 (拉丁/拼讀字 v-ox)', isCore: false },
+      'fan': { emoji: '🪭', zh: '扇子 / 電風扇', isCore: true },
+      'fat': { emoji: '🐈', zh: '胖的', isCore: true },
+      'fet': { emoji: '✨', zh: '拼讀練習字 (f-et)', isCore: false },
+      'fun': { emoji: '🎉', zh: '樂趣 / 好玩的', isCore: true },
+      'fox': { emoji: '🦊', zh: '狐狸', isCore: true }
+    };
+
+    const phonicsShowcase = [
+      { word: 'van', onset: 'v', rime: 'an', emoji: '🚐', zh: '廂型車' },
+      { word: 'vat', onset: 'v', rime: 'at', emoji: '🛢️', zh: '大木桶' },
+      { word: 'vet', onset: 'v', rime: 'et', emoji: '🩺', zh: '獸醫' },
+      { word: 'vast', onset: 'v', rime: 'ast', emoji: '🌌', zh: '廣闊的' },
+      { word: 'fan', onset: 'f', rime: 'an', emoji: '🪭', zh: '扇子' },
+      { word: 'fat', onset: 'f', rime: 'at', emoji: '🐈', zh: '胖的' },
+      { word: 'fun', onset: 'f', rime: 'un', emoji: '🎉', zh: '樂趣' },
+      { word: 'fox', onset: 'f', rime: 'ox', emoji: '🦊', zh: '狐狸' }
+    ];
+
+    function selectPhonicsOnset(onset) {
+      currentOnset = onset;
+      document.getElementById('onset-v').classList.toggle('ring-4', onset === 'v');
+      document.getElementById('onset-v').classList.toggle('ring-sky-400', onset === 'v');
+      document.getElementById('onset-f').classList.toggle('ring-4', onset === 'f');
+      document.getElementById('onset-f').classList.toggle('ring-emerald-400', onset === 'f');
+      updatePhonicsResult();
+      playPhonicsBlend();
+    }
+
+    function selectPhonicsRime(rime) {
+      currentRime = rime;
+      document.querySelectorAll('.rime-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-slate-900', 'ring-4', 'ring-amber-500');
+        btn.classList.add('bg-white', 'text-slate-700');
+      });
+      const activeBtn = document.getElementById(`rime-${rime}`);
+      activeBtn.classList.remove('bg-white', 'text-slate-700');
+      activeBtn.classList.add('bg-amber-400', 'text-slate-900', 'ring-4', 'ring-amber-500');
+      updatePhonicsResult();
+      playPhonicsBlend();
+    }
+
+    function updatePhonicsResult() {
+      const combined = currentOnset + currentRime;
+      const info = phonicsDictionary[combined] || { emoji: '🔤', zh: '拼讀練習字' };
+      const onsetColor = currentOnset === 'v' ? 'text-sky-500' : 'text-emerald-500';
+      document.getElementById('phonics-emoji').textContent = info.emoji;
+      document.getElementById('phonics-word').innerHTML = `<span class="${onsetColor}">${currentOnset}</span><span class="text-amber-500">${currentRime}</span>`;
+      document.getElementById('phonics-meaning').textContent = info.zh;
+    }
+
+    function playPhonicsBlend() {
+      const combined = currentOnset + currentRime;
+      speakText(`${currentOnset}... ${currentRime}... ${combined}`, 0.85);
+    }
+
+    function renderPhonicsShowcase() {
+      document.getElementById('phonics-list').innerHTML = phonicsShowcase.map(item => `
+        <button onclick="speakText('${item.word}')" class="btn-pop p-3 rounded-2xl bg-white hover:bg-purple-50 border-2 border-purple-200 flex flex-col items-center gap-1">
+          <span class="text-3xl">${item.emoji}</span>
+          <span class="font-en font-extrabold text-lg">
+            <span class="${item.onset === 'v' ? 'text-sky-600' : 'text-emerald-600'}">${item.onset}</span>${item.rime}
+          </span>
+          <span class="text-xs text-slate-500 font-bold">${item.zh}</span>
+        </button>
+      `).join('');
+    }
+
+    // --- Whack-a-Block Phonics Game ---
+    const whackQuestions = [
+      { word: 'van', onset: 'v', rime: '-an' },
+      { word: 'fat', onset: 'f', rime: '-at' },
+      { word: 'fox', onset: 'f', rime: '-ox' },
+      { word: 'vet', onset: 'v', rime: '-et' },
+      { word: 'fan', onset: 'f', rime: '-an' },
+      { word: 'vat', onset: 'v', rime: '-at' },
+      { word: 'fun', onset: 'f', rime: '-un' }
+    ];
+    let currentWhackQ = null;
+    let whackScore = 0;
+
+    function playWhackQuestion() {
+      if (!currentWhackQ) {
+        currentWhackQ = whackQuestions[Math.floor(Math.random() * whackQuestions.length)];
+      }
+      document.getElementById('whack-rime-hint').textContent = currentWhackQ.rime;
+      document.getElementById('whack-prompt-btn').textContent = '再聽一次發音';
+      speakText(`${currentWhackQ.word}... ${currentWhackQ.word}`, 0.85);
+    }
+
+    function guessWhack(chosenOnset) {
+      if (!currentWhackQ) {
+        playWhackQuestion();
+        return;
+      }
+      if (chosenOnset === currentWhackQ.onset) {
+        whackScore += 10;
+        document.getElementById('whack-score').textContent = whackScore;
+        addStars(1, `擊中！就是 ${currentWhackQ.word} (${currentWhackQ.onset}-)！`);
+        currentWhackQ = whackQuestions[Math.floor(Math.random() * whackQuestions.length)];
+        setTimeout(() => playWhackQuestion(), 900);
+      } else {
+        playErrorSound();
+        showToast('💥', `哎呀打錯積木了！再仔細聽一次是 v- 還是 f- 喔！`);
+        speakText(currentWhackQ.word, 0.8);
+      }
+    }
+
+    // ==================== MODULE 4: DISCOVER & KUNG FU ABU ====================
+    const discoverFruits = [
+      { id: 'apples', name: 'apples', zh: '蘋果', emoji: '🍎', habitat: 'trees' },
+      { id: 'oranges', name: 'oranges', zh: '柳橙', emoji: '🍊', habitat: 'trees' },
+      { id: 'bananas', name: 'bananas', zh: '香蕉', emoji: '🍌', habitat: 'trees' },
+      { id: 'blueberries', name: 'blueberries', zh: '藍莓', emoji: '🫐', habitat: 'bushes' },
+      { id: 'cranberries', name: 'cranberries', zh: '蔓越莓', emoji: '🍒', habitat: 'bushes' },
+      { id: 'grapes', name: 'grapes', zh: '葡萄', emoji: '🍇', habitat: 'vines' },
+      { id: 'watermelons', name: 'watermelons', zh: '西瓜', emoji: '🍉', habitat: 'vines' },
+      { id: 'kiwis', name: 'kiwis', zh: '奇異果', emoji: '🥝', habitat: 'vines' }
+    ];
+
+    let selectedFruitId = null;
+    let sortedFruits = {}; // id -> habitat
+
+    function resetFruitSort() {
+      selectedFruitId = null;
+      sortedFruits = {};
+      renderFruitDiscovery();
+    }
+
+    function selectFruitCard(id, word) {
+      selectedFruitId = id;
+      speakText(word);
+      renderFruitDiscovery();
+    }
+
+    function placeFruitInBucket(bucket) {
+      if (!selectedFruitId) {
+        showToast('👆', '請先點擊上方一顆水果，再點擊它生長的地方喔！');
+        return;
+      }
+      const fruit = discoverFruits.find(f => f.id === selectedFruitId);
+      if (fruit.habitat === bucket) {
+        sortedFruits[fruit.id] = bucket;
+        selectedFruitId = null;
+        addStars(1, `太棒了！${fruit.name} (${fruit.zh}) 確實長在這裡！`);
+        renderFruitDiscovery();
+      } else {
+        playErrorSound();
+        showToast('🌱', `${fruit.zh} 不是長在這裡喔，換個地方試試看！`);
+      }
+    }
+
+    function renderFruitDiscovery() {
+      const pool = document.getElementById('fruit-pool');
+      const unsorted = discoverFruits.filter(f => !sortedFruits[f.id]);
+
+      if (unsorted.length === 0) {
+        pool.innerHTML = `<div class="text-emerald-700 font-extrabold text-lg">🎉 恭喜你完成所有水果生長位置的探索分類！</div>`;
+      } else {
+        pool.innerHTML = unsorted.map(f => {
+          const isSelected = selectedFruitId === f.id;
+          return `
+            <button onclick="selectFruitCard('${f.id}', '${f.name}')" class="btn-pop px-3.5 py-2 rounded-2xl border-2 flex items-center gap-2 font-bold transition ${isSelected ? 'bg-amber-400 border-amber-600 text-slate-900 scale-105 ring-4 ring-amber-300' : 'bg-white border-amber-300 text-slate-800 hover:bg-amber-100'}">
+              <span class="text-2xl">${f.emoji}</span>
+              <span class="font-en">${f.name}</span>
+              <span class="text-xs text-slate-500">(${f.zh})</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      ['trees', 'bushes', 'vines'].forEach(hab => {
+        const bucketEl = document.getElementById(`bucket-${hab}`);
+        const items = discoverFruits.filter(f => sortedFruits[f.id] === hab);
+        bucketEl.innerHTML = items.map(f => `
+          <span onclick="event.stopPropagation(); speakText('${f.name}')" class="cursor-pointer bg-white px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 font-bold text-sm flex items-center gap-1.5">
+            <span>${f.emoji}</span>
+            <span class="font-en">${f.name}</span>
+          </span>
+        `).join('');
+      });
+    }
+
+    // --- Kung Fu Abu Demonstratives Simulator ---
+    let kfState = { qty: 'one', dist: 'near' };
+
+    function setKungFuState(key, val) {
+      kfState[key] = val;
+      // Update button styles
+      document.getElementById('kf-one').className = kfState.qty === 'one'
+        ? 'py-2.5 rounded-xl bg-rose-500 text-white font-bold text-sm'
+        : 'py-2.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-bold text-sm';
+      document.getElementById('kf-many').className = kfState.qty === 'many'
+        ? 'py-2.5 rounded-xl bg-rose-500 text-white font-bold text-sm'
+        : 'py-2.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-bold text-sm';
+
+      document.getElementById('kf-near').className = kfState.dist === 'near'
+        ? 'py-2.5 rounded-xl bg-sky-500 text-white font-bold text-sm'
+        : 'py-2.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-bold text-sm';
+      document.getElementById('kf-far').className = kfState.dist === 'far'
+        ? 'py-2.5 rounded-xl bg-sky-500 text-white font-bold text-sm'
+        : 'py-2.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-bold text-sm';
+
+      renderKungFuStage();
+    }
+
+    function renderKungFuStage() {
+      const { qty, dist } = kfState;
+      const arrow = document.getElementById('kf-arrow');
+      const distLabel = document.getElementById('kf-dist-label');
+      const itemsDisp = document.getElementById('kf-items-display');
+      const sentBox = document.getElementById('kf-sentence-box');
+
+      if (dist === 'near') {
+        arrow.className = 'w-20 mx-3 border-b-4 border-dashed border-sky-500 relative flex items-center justify-center transition-all duration-300';
+        distLabel.className = 'bg-sky-100 text-sky-800 text-xs font-bold px-2 py-0.5 rounded-full -mt-6 whitespace-nowrap';
+        distLabel.textContent = '離我近';
+      } else {
+        arrow.className = 'flex-1 mx-3 border-b-4 border-dashed border-purple-500 relative flex items-center justify-center transition-all duration-300';
+        distLabel.className = 'bg-purple-100 text-purple-800 text-xs font-bold px-2 py-0.5 rounded-full -mt-6 whitespace-nowrap';
+        distLabel.textContent = '離我遠';
+      }
+
+      itemsDisp.textContent = qty === 'one' ? '🍎' : '🍎🍎🍎';
+
+      let word = '', q = '', a = '', zh = '';
+      if (qty === 'one' && dist === 'near') {
+        word = 'this'; q = "What's this?"; a = "It's an apple."; zh = '這是什麼？（近＋單數）';
+      } else if (qty === 'one' && dist === 'far') {
+        word = 'that'; q = "What's that?"; a = "It's an apple."; zh = '那是什麼？（遠＋單數）';
+      } else if (qty === 'many' && dist === 'near') {
+        word = 'these'; q = 'What are these?'; a = "They're apples."; zh = '這些是什麼？（近＋複數）';
+      } else {
+        word = 'those'; q = 'What are those?'; a = "They're apples."; zh = '那些是什麼？（遠＋複數）';
+      }
+
+      sentBox.innerHTML = `
+        <div class="inline-block px-4 py-1 rounded-full bg-rose-100 text-rose-700 font-en font-extrabold text-2xl">${word}</div>
+        <div class="text-xs font-bold text-slate-500">${zh}</div>
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-2 font-en font-extrabold text-lg sm:text-xl">
+          <span class="text-slate-800">${q}</span>
+          <span class="text-rose-600">→ ${a}</span>
+          <button onclick="speakText('${q.replace(/'/g, "\\'")} ${a.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-xl bg-rose-500 text-white text-xs font-bold">🔊 聽發音</button>
+        </div>
+      `;
+    }
+
+    // --- Your Turn! Quiz ---
+    let kfQuizAnswers = {
+      1: { word: null, be: null },
+      2: { word: null, be: null }
+    };
+
+    function selectKfQuiz(qNum, part, val) {
+      kfQuizAnswers[qNum][part] = val;
+      const options = part === 'word'
+        ? (qNum === 1 ? ['this', 'that'] : ['these', 'those'])
+        : ['Its', 'Theyre'];
+
+      options.forEach(opt => {
+        const btn = document.getElementById(`kfq${qNum}-${opt}`);
+        if (opt === val) {
+          btn.classList.add('bg-rose-500', 'text-white', 'border-rose-600');
+          btn.classList.remove('border-slate-300');
+        } else {
+          btn.classList.remove('bg-rose-500', 'text-white', 'border-rose-600');
+          btn.classList.add('border-slate-300');
+        }
+      });
+    }
+
+    function checkKungFuQuiz() {
+      const q1Ok = kfQuizAnswers[1].word === 'this' && kfQuizAnswers[1].be === 'Its';
+      const q2Ok = kfQuizAnswers[2].word === 'those' && kfQuizAnswers[2].be === 'Theyre';
+      if (q1Ok && q2Ok) {
+        addStars(2, 'Kung Fu Abu 滿分過關！完全掌握 this/that/these/those！');
+        speakText("What's this? It's a hot dog. What are those? They're oranges.");
+      } else {
+        playErrorSound();
+        showToast('🥋', '還有地方可以調整喔！第1題是近且1個熱狗，第2題是遠且很多柳橙！');
+      }
+    }
+
+    // --- Initial Boot ---
+    window.onload = function () {
+      renderStoryScenes();
+      renderVocabGrid();
+      updateSentencePreview();
+      renderSongLyrics();
+      renderPhonicsShowcase();
+      renderFruitDiscovery();
+      renderKungFuStage();
+    };
+  </script>
+</body>
+</html>
