@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 What Are These?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 明亮、親切的國小英語教室，像老師在市場水果攤前帶孩子說英語
+   IDEA: 一座舊金山纜車旁的水果攤，每個攤位就是一個學習站
+   PICTURE: 首屏的 SVG 水果攤，箱子裡的食物可點擊發音
+   COLOUR and TYPE: 柳橙色主色、深葉綠輔色、西瓜紅點綴；Baloo 2 標題 + Noto Sans TC 內文
+   LAYOUT: 頂部水果攤 → 可捲動的學習站分頁 → 各站互動內容，手機單欄 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ee,#1d1a16);--card:light-dark(#ffffff,#2a2520);--ink:light-dark(#2b1d0e,#f6ecdf);--soft:light-dark(#6d5a45,#c8b6a0);
+--or:#f28c1b;--orD:light-dark(#c45f00,#ffab4a);--gr:light-dark(#1f6b45,#5cc48c);--grBg:light-dark(#e3f3e8,#1f3328);--pk:#e9406a;--line:light-dark(#efdcc4,#3e352c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.en{font-family:"Baloo 2","Noto Sans TC",sans-serif}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 6px;color:var(--orD)}
+h3{font-size:21px;margin:18px 0 8px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:auto}
+.hero{background:linear-gradient(180deg,light-dark(#ffd9a8,#3a2a18),var(--bg));padding-bottom:10px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+.tag{display:inline-block;background:var(--gr);color:#fff;border-radius:99px;padding:2px 14px;font-weight:700;font-size:15px}
+.lead{color:var(--soft);max-width:34em}
+.stall{width:100%;height:auto;display:block}.stall g.it{cursor:pointer}.stall g.it:hover{filter:brightness(1.12)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1280px;margin:auto;scrollbar-width:thin}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:8px 16px;border-radius:99px;font-weight:700;font-size:15px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tabs a.on{background:var(--or);border-color:var(--or);color:#2b1d0e}
+section.view{display:none}section.view.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){section.view.on{animation:none}*{transition:none!important}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;min-height:44px;background:var(--or);color:#2b1d0e}
+button.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+button.gr{background:var(--gr);color:#fff}button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.say{background:var(--grBg);color:var(--gr);padding:6px 12px;min-height:40px;font-size:15px}
+.flip{perspective:900px;height:250px;cursor:pointer}.flip .in{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px}
+.face.b{transform:rotateY(180deg);background:var(--grBg)}.face svg{width:110px;height:110px}.word{font-size:26px;font-family:"Baloo 2";font-weight:800}
+.line{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);margin-bottom:8px}
+.line .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--or);color:#2b1d0e;display:grid;place-items:center;font-weight:800}
+.line .t{flex:1}.line .t b{font-family:"Baloo 2";font-size:20px}.line .t small{display:block;color:var(--soft)}
+.line.hl{border-color:var(--pk);box-shadow:0 0 0 3px color-mix(in srgb,var(--pk) 25%,transparent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.scene{background:var(--grBg);border-radius:20px;padding:14px;position:relative}
+.scene svg{width:100%;height:auto;display:block}
+.bubble{font-family:"Baloo 2";font-size:22px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-top:10px;min-height:90px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.opts button{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.opts button.ok{background:var(--gr);color:#fff;border-color:var(--gr)}.opts button.no{background:var(--pk);color:#fff;border-color:var(--pk)}
+.big{font-size:clamp(40px,8vw,72px);font-family:"Baloo 2";font-weight:800;line-height:1}
+.score{font-weight:800;color:var(--gr)}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--grBg);color:var(--gr)}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--grBg);color:var(--gr);margin:3px;font-weight:700;font-size:15px}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bin{border:3px dashed var(--line);border-radius:18px;padding:12px;min-height:150px;background:var(--card);cursor:pointer}
+.bin h3{margin:0 0 6px}.chip{display:inline-block;padding:6px 12px;margin:4px;border-radius:99px;background:var(--or);color:#2b1d0e;font-weight:700;cursor:pointer;border:3px solid transparent}
+.chip.sel{border-color:var(--pk)}.note{color:var(--soft);font-size:15px}
+.blend{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.blend span{font-family:"Baloo 2";font-size:44px;font-weight:800;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:0 18px;transition:all .3s}
+.blend span.v{color:var(--pk)}footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px}
+@media(max-width:760px){.heroGrid,.two{grid-template-columns:minmax(0,1fr)}.bins{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap heroGrid">
+  <div>
+    <span class="tag">Unit 3 · 國小英語</span>
+    <h1>What Are These?</h1>
+    <p class="lead">跟著 Abu 和朋友搭上舊金山纜車，一起認識水果與食物、學會 these / those，練習 v- 和 f- 的發音。點點右邊水果攤上的東西，聽聽英文怎麼說！</p>
+    <p><button onclick="go('story')">開始學習</button> <button class="ghost" onclick="go('games')">直接挑戰遊戲</button></p>
+  </div>
+  <svg class="stall" id="stall" viewBox="0 0 640 380" aria-label="水果攤，點擊食物可聽發音"></svg>
+</div></header>
+
+<nav><div class="tabs" id="tabs"></div></nav>
+
+<main class="band"><div class="wrap">
+
+<section class="view" id="v-story">
+  <h2>Story Time 故事時間</h2>
+  <p class="note">場景：舊金山的纜車上，可以看見金門大橋（Golden Gate Bridge）和有 8 個急轉彎的九曲花街（Lombard Street）。按「播放全部」聽完整故事，或點單句跟讀。</p>
+  <p><button onclick="playStory()">▶ 播放全部</button> <button class="ghost" onclick="stopAll()">停止</button></p>
+  <div id="storyList"></div>
+  <h3>故事提問</h3>
+  <div class="grid" id="storyQ"></div>
+</section>
+
+<section class="view" id="v-words">
+  <h2>Target Language 單字</h2>
+  <p class="note">點卡片翻面看中文，按 🔊 聽發音。全部都是複數形喔（-s / -es）。</p>
+  <div class="grid" id="wordGrid"></div>
+  <h3>主題延伸單字</h3>
+  <div id="extWords"></div>
+</section>
+
+<section class="view" id="v-patterns">
+  <h2>句型練習 What are these / those?</h2>
+  <div class="two">
+    <div class="scene">
+      <svg id="nearFar" viewBox="0 0 520 260"></svg>
+      <div class="bubble" id="nfBubble">點一點<b>近處</b>或<b>遠處</b>的食物！</div>
+    </div>
+    <div>
+      <h3>近的用 these，遠的用 those</h3>
+      <div class="line"><div class="t"><b>What are these?</b><small>這些是什麼？（離我近）</small></div><button class="say" onclick="say('What are these?')">🔊</button></div>
+      <div class="line"><div class="t"><b>What are those?</b><small>那些是什麼？（離我遠）</small></div><button class="say" onclick="say('What are those?')">🔊</button></div>
+      <div class="line"><div class="t"><b>They’re oranges.</b><small>它們是柳橙。They’re = They are</small></div><button class="say" onclick="say('They are oranges.')">🔊</button></div>
+      <div class="line"><div class="t"><b>Do you like apples?</b><small>你喜歡蘋果嗎？</small></div><button class="say" onclick="say('Do you like apples?')">🔊</button></div>
+      <div class="line"><div class="t"><b>Yes, I do. / No, I don’t. I like bananas.</b><small>是的，我喜歡。／不，我不喜歡。我喜歡香蕉。</small></div><button class="say" onclick="say('Yes, I do. No, I don\'t. I like bananas.')">🔊</button></div>
+    </div>
+  </div>
+  <h3>Do you like …? 問答機</h3>
+  <div class="card"><div id="likeQ" class="big" style="font-size:32px"></div><div class="opts"><button onclick="likeAns(true)">Yes, I do.</button><button onclick="likeAns(false)">No, I don’t.</button><button class="ghost" onclick="likeNext()">換一題</button></div><div class="bubble" id="likeA"></div></div>
+  <h3>複數名詞規則</h3>
+  <table><thead><tr><th>規則</th><th>例字</th></tr></thead><tbody>
+  <tr><td>一般名詞 + s</td><td>apple → apples、orange → oranges</td></tr>
+  <tr><td>字尾 s, x, sh, ch + es</td><td>bus → buses、box → boxes、dish → dishes、watch → watches</td></tr>
+  <tr><td>子音 + y：去 y 加 ies</td><td>blueberry → blueberries、strawberry → strawberries</td></tr>
+  <tr><td>字尾 f 或 fe：去 f/fe 加 ves</td><td>leaf → leaves、knife → knives</td></tr>
+  </tbody></table>
+</section>
+
+<section class="view" id="v-talk">
+  <h2>Daily Talk 日常用語</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+    <div class="card"><div class="word">Here you are.</div><p>給你。<br><span class="note">把東西遞給別人時說。</span></p><button class="say" onclick="say('Here you are.')">🔊 聽</button></div>
+    <div class="card"><div class="word">How about you?</div><p>你呢？<br><span class="note">說完自己的想法，反問對方時說。</span></p><button class="say" onclick="say('How about you?')">🔊 聽</button></div>
+  </div>
+  <h3>角色扮演：對話大風吹</h3>
+  <p class="note">兩人一組，A 說喜歡的食物，B 遞給他或反問。按「下一組」換對話。</p>
+  <div class="card"><div id="rp"></div><p><button onclick="rpNext()">下一組</button> <button class="ghost" onclick="rpPlay()">🔊 播放</button></p></div>
+  <h3>Listen and Try 聽力練習</h3>
+  <div id="lt"></div>
+</section>
+
+<section class="view" id="v-song">
+  <h2>Song: What Are These?</h2>
+  <p class="note">曲調：Teddy Bear! Teddy Bear!　按播放，跟著亮起的那一句一起唱。</p>
+  <p><button onclick="playSong()">▶ 跟唱</button> <button class="ghost" onclick="stopAll()">停止</button></p>
+  <div id="songList"></div>
+  <p class="note">分組活動：A 組唱問句、B 組唱答句，再交換。</p>
+</section>
+
+<section class="view" id="v-phonics">
+  <h2>Phonics v- 與 f-</h2>
+  <p class="note">發音小提醒：發 /v/、/f/ 時，上排牙齒要<b>輕咬下唇</b>。/v/ 喉嚨會震動，/f/ 只有氣流。</p>
+  <div class="card">
+    <div class="blend" id="blend"></div>
+    <div class="opts" id="blendBtns" style="justify-content:center"></div>
+  </div>
+  <h3>Chant 韻文</h3>
+  <div id="chant"></div>
+  <p><button onclick="playChant()">▶ 念韻文</button></p>
+  <h3>Listen and Circle：v 還是 f？</h3>
+  <div class="card"><p>聽一聽，選出開頭的字母。<span class="score" id="vfScore"></span></p>
+    <div class="big" id="vfWord">_ _ _</div>
+    <div class="opts"><button class="gr" onclick="vfPlay()">🔊 聽單字</button><button onclick="vfAns('v')">v</button><button onclick="vfAns('f')">f</button></div>
+    <div class="bubble" id="vfMsg"></div>
+  </div>
+  <p class="note">延伸例字：v- vim, vug　f- fog, fix</p>
+</section>
+
+<section class="view" id="v-discover">
+  <h2>Discover：Where Do Fruits Grow?</h2>
+  <p class="note">水果長在哪裡？先點一個水果，再點它生長的地方。（跨領域：自然）</p>
+  <div id="pool"></div>
+  <div class="bins" id="bins"></div>
+  <p class="score" id="dMsg"></p>
+  <p><button class="ghost" onclick="dReset()">重新開始</button></p>
+</section>
+
+<section class="view" id="v-grammar">
+  <h2>Kung Fu Abu：this / that / these / those</h2>
+  <div class="two">
+    <div class="card">
+      <table><thead><tr><th></th><th>一個</th><th>很多個</th></tr></thead><tbody>
+      <tr><th>離我近</th><td><b>this</b> 這個</td><td><b>these</b> 這些</td></tr>
+      <tr><th>離我遠</th><td><b>that</b> 那個</td><td><b>those</b> 那些</td></tr></tbody></table>
+      <p>What’s this / that? → <b>It’s</b> a hot dog.<br>What are these / those? → <b>They’re</b> oranges.</p>
+      <p class="note">these、those 和 they 後面的 be 動詞都用 are。</p>
+    </div>
+    <div class="card"><p>看圖選答案 <span class="score" id="gScore"></span></p>
+      <svg id="gPic" viewBox="0 0 400 170" style="width:100%;height:auto;background:var(--grBg);border-radius:14px"></svg>
+      <div class="big" style="font-size:24px;margin-top:10px" id="gQ"></div>
+      <div class="opts" id="gOpts"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>遊戲挑戰</h2>
+  <div class="two">
+    <div class="card"><h3 style="margin-top:0">聽音選圖</h3><p class="note">聽英文，點出正確的圖。<span class="score" id="lsScore"></span></p>
+      <p><button class="gr" onclick="lsPlay()">🔊 再聽一次</button> <button class="ghost" onclick="lsNew()">新題目</button></p>
+      <div class="grid" id="lsOpts" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><p id="lsMsg" class="score"></p></div>
+    <div class="card"><h3 style="margin-top:0">Sleeping Abu 誰不見了？</h3><p class="note">記住所有食物，按「閉上眼睛」，再猜猜哪一個不見了。</p>
+      <div class="grid" id="sa" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+      <p><button onclick="saSleep()">閉上眼睛</button> <span id="saMsg" class="score"></span></p>
+      <div class="opts" id="saOpts"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-teacher">
+  <h2>教師專區</h2>
+  <h3>學習目標</h3>
+  <ol>
+    <li>能聽懂、跟讀本課故事對話，並進行簡易角色扮演。</li>
+    <li>能聽懂、辨識、說出並摹寫本課單字：apples, bananas, oranges, watermelons, hamburgers, hot dogs, sandwiches。</li>
+    <li>能以 What are these / those? / Do you like apples? 詢問，並以 They’re oranges. / Yes, I do. / No, I don’t. I like bananas. 回答。</li>
+    <li>能聽懂並以正確語調說出本課句型；能使用 Here you are. / How about you?</li>
+    <li>能朗讀和吟唱本課歌謠 What Are These?</li>
+    <li>能以字母拼讀念出 v-、f- 字詞（van, vat, vet, fan, fat, fun）並聽讀韻文。</li>
+    <li>能認識水果的生長位置（彈性教學）；能理解 this / that / these / those 的使用時機。</li>
+  </ol>
+  <h3>教學節數建議（4 節，160 分鐘）</h3>
+  <table><thead><tr><th>節次</th><th>教學內容</th><th>對應本站</th><th>習作</th></tr></thead><tbody>
+  <tr><td>1</td><td>Story Time 故事教學</td><td>故事、故事提問</td><td>—</td></tr>
+  <tr><td>2</td><td>Target Language、Listen and Try、Daily Talk</td><td>單字、句型、日常用語、聽力</td><td>Part A–B</td></tr>
+  <tr><td>3</td><td>Song & Phonics</td><td>歌謠、發音</td><td>Part C–E</td></tr>
+  <tr><td>4</td><td>Discover & Kung Fu Abu</td><td>水果生長、指示代名詞、遊戲</td><td>Part F</td></tr>
+  </tbody></table>
+  <h3>核心素養與議題</h3>
+  <p><span class="pill">英-E-A1</span><span class="pill">英-E-A2</span><span class="pill">英-E-B1</span><span class="pill">英-E-B2</span><span class="pill">英-E-C2</span><span class="pill">英-E-C3</span><span class="pill">自-E-C3</span><span class="pill">國際教育</span><span class="pill">自然領域</span></p>
+  <h3>課堂使用建議</h3>
+  <ul>
+    <li>投影本站後，用上方分頁依節次切換；網址會記住分頁（例如 #phonics），可直接分享給學生回家複習。</li>
+    <li>發音使用瀏覽器內建語音，建議用 Chrome 或 Edge；若無聲音，請確認裝置已安裝英文語音。</li>
+    <li>差異化：程度較弱的學生先玩「聽音選圖」，程度較好的學生挑戰 Kung Fu Abu 與 v/f 聽辨。</li>
+  </ul>
+</section>
+
+</div></main>
+<footer>Unit 3 What Are These? · 依教師手冊內容整理的互動教學網站</footer>
+
+<script>
+{
+const ITEMS=[
+ {k:'apples',zh:'蘋果',s:'apple'},{k:'bananas',zh:'香蕉',s:'banana'},{k:'oranges',zh:'柳橙',s:'orange'},
+ {k:'watermelons',zh:'西瓜',s:'watermelon'},{k:'hamburgers',zh:'漢堡',s:'hamburger'},{k:'hot dogs',zh:'熱狗',s:'hot dog'},{k:'sandwiches',zh:'三明治',s:'sandwich'}];
+const ART={
+ apples:'<path d="M50 30c-10-8-34-6-34 22 0 22 16 38 26 38 4 0 6-2 8-2s4 2 8 2c10 0 26-16 26-38 0-28-24-30-34-22z" fill="#e23b3b"/><path d="M34 40c-6 4-8 12-7 20" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45" fill="none"/><path d="M50 30c0-8 2-14 6-18" stroke="#6b3d1e" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M56 18c8-8 20-6 22-4-4 8-14 10-22 4z" fill="#3fa34d"/>',
+ bananas:'<path d="M18 30c6 34 30 56 66 50 6-1 6-6 2-7-30 4-50-12-58-45-2-6-11-6-10 2z" fill="#f7cf2a"/><path d="M24 32c8 28 26 42 56 42" stroke="#d9a910" stroke-width="4" fill="none"/><rect x="15" y="22" width="9" height="10" rx="3" fill="#6b4a1e"/>',
+ oranges:'<circle cx="50" cy="55" r="34" fill="#f5901e"/><circle cx="38" cy="44" r="8" fill="#fff" opacity=".35"/><g fill="#d86f05"><circle cx="60" cy="62" r="1.8"/><circle cx="48" cy="70" r="1.8"/><circle cx="66" cy="48" r="1.8"/><circle cx="36" cy="62" r="1.8"/></g><path d="M50 22c6-10 18-10 22-8-6 8-14 10-22 8z" fill="#3fa34d"/>',
+ watermelons:'<path d="M8 40a42 42 0 0 0 84 0z" fill="#2f8f46"/><path d="M14 40a36 36 0 0 0 72 0z" fill="#e9f3c8"/><path d="M19 40a31 31 0 0 0 62 0z" fill="#ef4a5f"/><g fill="#2b1d0e"><ellipse cx="38" cy="52" rx="2.4" ry="3.6"/><ellipse cx="50" cy="60" rx="2.4" ry="3.6"/><ellipse cx="62" cy="52" rx="2.4" ry="3.6"/><ellipse cx="44" cy="46" rx="2.4" ry="3.6"/><ellipse cx="56" cy="46" rx="2.4" ry="3.6"/></g>',
+ hamburgers:'<path d="M14 48c0-20 16-30 36-30s36 10 36 30z" fill="#e6a043"/><g fill="#fff6d8"><ellipse cx="36" cy="30" rx="3" ry="1.6"/><ellipse cx="52" cy="26" rx="3" ry="1.6"/><ellipse cx="64" cy="34" rx="3" ry="1.6"/></g><path d="M10 50q10 8 20 0t20 0 20 0 20 0v6H10z" fill="#4fb548"/><rect x="12" y="56" width="76" height="12" rx="6" fill="#7a3f1d"/><rect x="12" y="66" width="76" height="6" fill="#f7cf2a"/><path d="M14 72h72v6c0 6-6 10-12 10H26c-6 0-12-4-12-10z" fill="#e6a043"/>',
+ 'hot dogs':'<rect x="8" y="44" width="84" height="22" rx="11" fill="#c8452b"/><path d="M14 52c0 18 72 18 72 0v10c0 14-72 14-72 0z" fill="#e6a043"/><path d="M14 52c0-10 72-10 72 0" fill="#e6a043" opacity=".0"/><path d="M18 50q6-6 12 0t12 0 12 0 12 0 12 0" stroke="#f7cf2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M12 56c0 10 76 10 76 0" stroke="#f0b862" stroke-width="10" fill="none" stroke-linecap="round"/>',
+ sandwiches:'<path d="M12 78L50 16l38 62z" fill="#f3d9a4" stroke="#c99a52" stroke-width="5" stroke-linejoin="round"/><path d="M18 70h64l-4 7H22z" fill="#4fb548"/><path d="M22 62h56l-3 6H25z" fill="#f28c8c"/><path d="M27 54h46l-3 6H30z" fill="#f7cf2a"/>'
+};
+const svgOf=(k,sz)=>`<svg viewBox="0 0 100 100" ${sz?`width="${sz}" height="${sz}"`:''}>${ART[k]}</svg>`;
+const plural=k=>`<svg viewBox="0 0 160 100"><g transform="translate(0,14) scale(.72)">${ART[k]}</g><g transform="translate(76,14) scale(.72)">${ART[k]}</g><g transform="translate(38,0) scale(.72)">${ART[k]}</g></svg>`;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* speech */
+let voice=null;const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/female|samantha|jenny|aria|google us/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const say=(t,rate=.85)=>new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}});
+window.say=t=>{stopAll();say(t)};
+let run=0;window.stopAll=()=>{run++;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'))};
+const playList=async(id,lines,gap=350)=>{stopAll();const my=run;const els=$(id).children;for(let i=0;i<lines.length;i++){if(my!==run)return;[...els].forEach(e=>e.classList.remove('hl'));els[i].classList.add('hl');els[i].scrollIntoView({block:'nearest',behavior:'smooth'});await say(lines[i]);await new Promise(r=>setTimeout(r,gap))}if(my===run)[...els].forEach(e=>e.classList.remove('hl'))};
+const lineHTML=(n,en,zh)=>`<div class="line"><div class="n">${n}</div><div class="t"><b>${en}</b>${zh?`<small>${zh}</small>`:''}</div><button class="say" data-s="${en.replace(/"/g,'&quot;')}">🔊</button></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){e.stopPropagation();window.say(b.dataset.s)}});
+
+/* tabs */
+const TABS=[['story','故事'],['words','單字'],['patterns','句型'],['talk','日常用語'],['song','歌謠'],['phonics','發音'],['discover','水果長在哪'],['grammar','Kung Fu Abu'],['games','遊戲'],['teacher','教師專區']];
+$('tabs').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" data-k="${k}">${n}</a>`).join('');
+const show=()=>{const k=(location.hash.slice(1)||'story');const ok=TABS.some(t=>t[0]===k)?k:'story';stopAll();
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
+ document.querySelectorAll('.tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.k===ok);if(a.dataset.k===ok)a.scrollIntoView({inline:'center',block:'nearest'})})};
+window.go=k=>{location.hash=k;document.querySelector('nav').scrollIntoView({behavior:'smooth'})};
+addEventListener('hashchange',show);
+
+/* hero stall */
+{const pos=[[60,150],[200,150],[340,150],[480,150],[110,250],[270,250],[430,250]];
+ let s=`<defs><linearGradient id="aw" x1="0" x2="1"><stop offset="0" stop-color="#e9406a"/><stop offset="1" stop-color="#f28c1b"/></linearGradient></defs>
+ <rect x="20" y="40" width="600" height="320" rx="18" fill="#a5642f"/><rect x="20" y="330" width="600" height="30" rx="8" fill="#7d4720"/>
+ ${Array.from({length:10},(_,i)=>`<path d="M${20+i*60} 20h60v40a30 30 0 0 1-60 0z" fill="${i%2?'#fff3e0':'url(#aw)'}"/>`).join('')}
+ <rect x="20" y="10" width="600" height="16" rx="8" fill="#1f6b45"/>`;
+ ITEMS.forEach((it,i)=>{const[x,y]=pos[i];s+=`<g class="it" data-k="${it.k}" tabindex="0" role="button" aria-label="${it.k}"><rect x="${x-8}" y="${y+40}" width="116" height="44" rx="6" fill="#d39150"/><rect x="${x-8}" y="${y+40}" width="116" height="8" fill="#b8763a"/>
+ <g transform="translate(${x+2},${y-14}) scale(.95)">${ART[it.k]}</g><text x="${x+50}" y="${y+70}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="19" fill="#2b1d0e">${it.k}</text></g>`});
+ $('stall').innerHTML=s;
+ $('stall').addEventListener('click',e=>{const g=e.target.closest('g.it');if(g)window.say(`They're ${g.dataset.k}.`)});
+ $('stall').addEventListener('keydown',e=>{const g=e.target.closest('g.it');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();window.say(`They're ${g.dataset.k}.`)}});}
+
+/* story */
+const STORY=[['Are you tired?','你累了嗎？'],['Yes, I am!','是的，我累了！'],['Watch out!','小心！'],['Come on!','走吧！'],['What are those?','那些是什麼？'],['Oh, they’re hot dogs.','喔，它們是熱狗。'],['Here you are.','給你。'],['Do you like hot dogs?','你喜歡熱狗嗎？'],['Yes, I do.','是的，我喜歡。'],['How about you?','你呢？'],['No, I don’t.','不，我不喜歡。'],['What are these?','這些是什麼？'],['They’re oranges.','它們是柳橙。'],['Do you like oranges?','你喜歡柳橙嗎？'],['Yes, I do. Yummy!','是的，我喜歡。真好吃！'],['Oh, no! My hamburger!','喔不！我的漢堡！'],['Hey! That’s my hot dog!','嘿！那是我的熱狗！'],['Oops, sorry!','哎呀，對不起！']];
+$('storyList').innerHTML=STORY.map((l,i)=>lineHTML(i+1,l[0],l[1])).join('');
+window.playStory=()=>playList('storyList',STORY.map(l=>l[0]));
+const SQ=[['Is Edison tired?','Yes, he is.'],['Does Rocky like hot dogs?','No, he doesn’t.'],['What fruits can they buy?','They can buy apples, oranges and peaches.'],['Does Abu like oranges?','Yes, he does.'],['Where are they?','They are in San Francisco.'],['How many hairpin turns are there on Lombard Street?','There are eight.']];
+$('storyQ').innerHTML=SQ.map(q=>`<div class="card"><b class="en" style="font-size:19px">${q[0]}</b><details style="margin-top:8px"><summary style="cursor:pointer;color:var(--gr);font-weight:700">看答案</summary><p class="en" style="margin:.4em 0">${q[1]}</p><button class="say" data-s="${q[1]}">🔊</button></details></div>`).join('');
+
+/* words */
+$('wordGrid').innerHTML=ITEMS.map(it=>`<div class="flip" tabindex="0" role="button" aria-label="${it.k}"><div class="in">
+ <div class="face">${plural(it.k)}<div class="word">${it.k}</div><button class="say" data-s="${it.k}">🔊</button></div>
+ <div class="face b">${svgOf(it.k)}<div class="word">${it.zh}</div><div class="note">單數：${it.s}</div></div></div></div>`).join('');
+document.querySelectorAll('.flip').forEach(f=>{f.onclick=()=>f.classList.toggle('f');f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('f')}}});
+$('extWords').innerHTML=[['peaches','桃子'],['tomatoes','番茄'],['papayas','木瓜'],['guavas','芭樂'],['blueberries','藍莓'],['cherries','櫻桃']].map(w=>`<button class="pill" style="border:0;cursor:pointer;min-height:40px" data-s="${w[0]}">${w[0]} ${w[1]}</button>`).join('');
+
+/* near / far */
+{const near=['apples','hot dogs','bananas'],far=['oranges','sandwiches','watermelons'];
+ let s=`<rect x="0" y="170" width="520" height="90" fill="#9fd3a9"/><path d="M0 170 Q260 120 520 170" fill="#bfe3c4"/>
+ <g transform="translate(16,120)"><circle cx="30" cy="20" r="20" fill="#f6c89f"/><rect x="12" y="40" width="36" height="56" rx="12" fill="#f28c1b"/><circle cx="24" cy="18" r="3" fill="#2b1d0e"/><circle cx="37" cy="18" r="3" fill="#2b1d0e"/><path d="M24 28q6 5 12 0" stroke="#2b1d0e" stroke-width="2.5" fill="none"/><text x="30" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#1f6b45">我 (I)</text></g>`;
+ near.forEach((k,i)=>s+=`<g class="nf" data-k="${k}" data-w="these" style="cursor:pointer" transform="translate(${90+i*64},${150+(i%2)*14}) scale(.62)"><rect x="-6" y="-6" width="112" height="112" fill="transparent"/>${ART[k]}</g>`);
+ far.forEach((k,i)=>s+=`<g class="nf" data-k="${k}" data-w="those" style="cursor:pointer" transform="translate(${360+i*50},${60+(i%2)*18}) scale(.4)"><rect x="-6" y="-6" width="112" height="112" fill="transparent"/>${ART[k]}</g>`);
+ s+=`<text x="150" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b45">近 these</text><text x="430" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#1f6b45">遠 those</text>`;
+ $('nearFar').innerHTML=s;
+ $('nearFar').addEventListener('click',e=>{const g=e.target.closest('.nf');if(!g)return;const q=`What are ${g.dataset.w}?`,a=`They're ${g.dataset.k}.`;
+  $('nfBubble').innerHTML=`<div>${q}</div><div style="color:var(--gr)">${a}</div><div class="note" style="font-family:Noto Sans TC">${g.dataset.w==='these'?'離我近 → these':'離我遠 → those'}</div>`;stopAll();say(q).then(()=>say(a))});}
+
+let likeK=0;window.likeNext=()=>{likeK=(likeK+1+Math.floor(Math.random()*5))%ITEMS.length;$('likeQ').textContent=`Do you like ${ITEMS[likeK].k}?`;$('likeA').textContent='';stopAll();say($('likeQ').textContent)};
+window.likeAns=y=>{const o=ITEMS[(likeK+3)%ITEMS.length].k;const t=y?'Yes, I do.':`No, I don't. I like ${o}.`;$('likeA').textContent=t;window.say(t)};
+$('likeQ').textContent=`Do you like ${ITEMS[0].k}?`;
+
+/* role play */
+const RP=[['A: I like apples.','B: Here you are.'],['A: I like oranges. How about you?','B: I like watermelons.'],['A: I like hot dogs. How about you?','B: I like hamburgers.'],['A: I like bananas.','B: Here you are.'],['A: I like sandwiches. How about you?','B: I like oranges.']];
+let rpI=0;const rpShow=()=>$('rp').innerHTML=RP[rpI].map(x=>`<p class="en" style="font-size:24px;margin:.3em 0">${x}</p>`).join('');rpShow();
+window.rpNext=()=>{rpI=(rpI+1)%RP.length;rpShow()};window.rpPlay=async()=>{stopAll();for(const x of RP[rpI])await say(x.slice(3))};
+const LT=[['What are these?','They’re sandwiches.','Do you like sandwiches?','Yes, I do.'],['What are those?','They’re bananas.','Do you like bananas?','No, I don’t.'],['What are these?','They’re hot dogs.','Do you like hot dogs?','No, I don’t.']];
+$('lt').innerHTML=LT.map((d,i)=>`<div class="line"><div class="n">${i+1}</div><div class="t"><details><summary style="cursor:pointer;font-weight:700">先聽再看文字</summary><small class="en" style="font-size:17px">A: ${d[0]} B: ${d[1]}<br>A: ${d[2]} B: ${d[3]}</small></details></div><button class="say" data-s="${d.join(' ')}">🔊</button></div>`).join('');
+
+/* song */
+const SONG=['What are these? What are these?','They’re apples.','What are those? What are those?','They’re hot dogs.','What are those? What are those?','They’re hamburgers.','Do you like hamburgers?','Yes, I do.'];
+$('songList').innerHTML=SONG.map((l,i)=>lineHTML(i%2?'B':'A',l,'')).join('');
+window.playSong=()=>playList('songList',SONG,200);
+
+/* phonics */
+const PW=['van','vat','vet','fan','fat','fun'];
+$('blendBtns').innerHTML=PW.map(w=>`<button onclick="blend('${w}')">${w}</button>`).join('');
+window.blend=async w=>{stopAll();const my=run;const on=w[0],rime=w.slice(1);
+ $('blend').innerHTML=`<span class="v">${on}</span><span>+</span><span>${rime}</span>`;await say(on==='v'?'vvv':'fff',.6);if(my!==run)return;await say(rime,.7);if(my!==run)return;
+ $('blend').innerHTML=`<span class="v" style="padding:0 30px">${w}</span>`;await say(w,.7)};
+$('blend').innerHTML='<span class="v">v</span><span>+</span><span>an</span>';
+const CH=['There is a van.','A vet is in the van.','The vet has fun with a fan in the van.'];
+$('chant').innerHTML=CH.map((l,i)=>lineHTML(i+1,l.replace(/\b([vf]\w*)/gi,'<span style="color:var(--pk)">$1</span>'),'')).join('');
+$('chant').querySelectorAll('[data-s]').forEach((b,i)=>b.dataset.s=CH[i]);
+window.playChant=()=>playList('chant',CH,250);
+const VF=['van','vat','vet','fan','fat','fun','fox','fix','fog','vim'];let vfW='',vfOk=0,vfN=0;
+window.vfPlay=()=>{if(!vfW){vfW=VF[Math.floor(Math.random()*VF.length)];$('vfWord').textContent='_ '+vfW.slice(1);$('vfMsg').textContent=''}window.say(vfW)};
+window.vfAns=c=>{if(!vfW){vfPlay();return}vfN++;const ok=c===vfW[0];if(ok)vfOk++;$('vfWord').textContent=vfW;$('vfMsg').innerHTML=ok?'答對了！Great job!':`再聽一次喔，是 <b>${vfW[0]}</b>：${vfW}`;$('vfScore').textContent=` ${vfOk}/${vfN}`;window.say(vfW);vfW=''};
+
+/* discover */
+const FR=[['bananas','trees'],['oranges','trees'],['apples','trees'],['guavas','trees'],['papayas','trees'],['mangoes','trees'],['lychees','trees'],['blueberries','bushes'],['cranberries','bushes'],['raspberries','bushes'],['watermelons','vines'],['grapes','vines'],['kiwis','vines'],['passion fruits','vines']];
+const BINS=[['trees','On Trees 樹上'],['bushes','On Bushes 樹叢上'],['vines','On Vines 藤蔓上']];
+let dSel=null,dDone=0;
+window.dReset=()=>{dSel=null;dDone=0;$('dMsg').textContent='';$('pool').innerHTML=shuffle(FR).map(f=>`<span class="chip" tabindex="0" role="button" data-f="${f[0]}" data-b="${f[1]}">${f[0]}</span>`).join('');
+ $('bins').innerHTML=BINS.map(b=>`<div class="bin" data-b="${b[0]}" tabindex="0" role="button"><h3>${b[1]}</h3><div></div></div>`).join('')};
+$('pool').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#pool .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');dSel=c;window.say(c.dataset.f)});
+$('bins').addEventListener('click',e=>{const b=e.target.closest('.bin');if(!b||!dSel)return;
+ if(dSel.dataset.b===b.dataset.b){dSel.classList.remove('sel');dSel.style.background='var(--grBg)';dSel.style.color='var(--gr)';b.lastElementChild.appendChild(dSel);dDone++;
+  $('dMsg').textContent=dDone===FR.length?'全部完成！You did it!':`答對了！${dDone}/${FR.length}`;window.say(`They grow on ${b.dataset.b}.`)}
+ else{$('dMsg').textContent=`再想想看，${dSel.dataset.f} 不是長在這裡喔。`}dSel=null});
+dReset();
+
+/* grammar quiz */
+const GQ=[{k:'oranges',n:3,far:0,q:'What are ___?',a:'these',o:['these','those','this','that'],r:'They’re oranges.'},
+ {k:'hot dogs',n:1,far:1,q:'What’s ___?',a:'that',o:['this','that','these','those'],r:'It’s a hot dog.'},
+ {k:'apples',n:3,far:1,q:'What are ___?',a:'those',o:['this','that','these','those'],r:'They’re apples.'},
+ {k:'hamburgers',n:1,far:0,q:'What’s ___?',a:'this',o:['this','that','these','those'],r:'It’s a hamburger.'},
+ {k:'oranges',n:3,far:0,q:'What are these? ___ oranges.',a:'They’re',o:['It’s','They’re'],r:'They’re oranges.'},
+ {k:'hot dogs',n:1,far:0,q:'What’s this? ___ a hot dog.',a:'It’s',o:['It’s','They’re'],r:'It’s a hot dog.'},
+ {k:'bananas',n:3,far:1,q:'What are ___?',a:'those',o:['these','those','this','that'],r:'They’re bananas.'},
+ {k:'sandwiches',n:1,far:1,q:'What’s ___?',a:'that',o:['this','that','these','those'],r:'It’s a sandwich.'}];
+let gI=0,gOk=0,gN=0;
+const gShow=()=>{const g=GQ[gI%GQ.length];const x=g.far?280:110,sc=g.far?.38:.62;let s=`<g transform="translate(14,50)"><circle cx="22" cy="18" r="16" fill="#f6c89f"/><rect x="8" y="34" width="28" height="44" rx="10" fill="#f28c1b"/><path d="M36 50h${g.far?60:24}" stroke="#2b1d0e" stroke-width="3" stroke-dasharray="${g.far?'5 5':'0'}"/></g>`;
+ for(let i=0;i<g.n;i++)s+=`<g transform="translate(${x+i*(g.far?44:64)},${g.far?50:60}) scale(${sc})">${ART[g.k]}</g>`;
+ s+=`<text x="${g.far?320:150}" y="${g.far?40:165}" text-anchor="middle" font-size="15" font-weight="700" fill="#1f6b45">${g.far?'遠':'近'} · ${g.n===1?'一個':'很多個'}</text>`;
+ $('gPic').innerHTML=s;$('gQ').textContent=g.q;$('gOpts').innerHTML=g.o.map(o=>`<button data-o="${o}">${o}</button>`).join('')};
+$('gOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('gOpts').dataset.lock)return;const g=GQ[gI%GQ.length];gN++;const ok=b.dataset.o===g.a;if(ok)gOk++;
+ b.classList.add(ok?'ok':'no');if(!ok)$('gOpts').querySelector(`[data-o="${g.a}"]`).classList.add('ok');$('gScore').textContent=`${gOk}/${gN}`;
+ $('gQ').textContent=g.q.replace('___',g.a)+(g.q.includes(g.a)?'':'')+(g.q.endsWith('?')?' '+g.r:'');window.say($('gQ').textContent);
+ $('gOpts').dataset.lock=1;setTimeout(()=>{delete $('gOpts').dataset.lock;gI++;gShow()},2200)});
+gShow();
+
+/* listen & pick */
+let lsK=null,lsOk=0,lsN=0,lsDone=false;
+window.lsNew=()=>{const opts=shuffle(ITEMS).slice(0,6);lsK=opts[Math.floor(Math.random()*6)].k;lsDone=false;$('lsMsg').textContent='';
+ $('lsOpts').innerHTML=opts.map(o=>`<button class="ghost" style="padding:6px;height:auto" data-k="${o.k}" aria-label="選項">${svgOf(o.k)}</button>`).join('');lsPlay()};
+window.lsPlay=()=>{if(lsK)window.say(`They're ${lsK}.`)};
+$('lsOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lsDone)return;lsDone=true;lsN++;const ok=b.dataset.k===lsK;if(ok)lsOk++;
+ b.style.borderColor=ok?'var(--gr)':'var(--pk)';b.style.borderWidth='4px';$('lsMsg').textContent=(ok?'答對了！':'答案是 ')+lsK+`　(${lsOk}/${lsN})`;setTimeout(lsNew,1800)});
+$('lsOpts').innerHTML='<p class="note">按「新題目」開始</p>';
+
+/* sleeping abu */
+let saSet=[],saGone=null;
+const saDraw=(hide)=>{$('sa').innerHTML=saSet.map(k=>`<div class="card" style="padding:6px;text-align:center">${hide?'<div style="height:72px;display:grid;place-items:center;font-size:30px">💤</div>':(k===saGone?'<div style="height:72px"></div>':svgOf(k,72))}</div>`).join('')};
+window.saSleep=()=>{saSet=shuffle(ITEMS).slice(0,4).map(i=>i.k);saGone=null;saDraw(false);$('saOpts').innerHTML='';$('saMsg').textContent='記住它們… 3 秒後閉眼';
+ setTimeout(()=>{saDraw(true);$('saMsg').textContent='Sleeping…';setTimeout(()=>{saGone=saSet[Math.floor(Math.random()*4)];saDraw(false);$('saMsg').textContent='What’s missing?';window.say("Wake up! What's missing?");
+ $('saOpts').innerHTML=shuffle(saSet).map(k=>`<button data-k="${k}">${k}</button>`).join('')},1500)},3000)};
+$('saOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!saGone)return;const ok=b.dataset.k===saGone;b.classList.add(ok?'ok':'no');
+ $('saMsg').textContent=ok?`答對了！The ${saGone}!`:`不是喔，不見的是 ${saGone}`;window.say(saGone);saDraw(false);$('sa').innerHTML=saSet.map(k=>`<div class="card" style="padding:6px;text-align:center">${svgOf(k,72)}</div>`).join('');saGone=null});
+saSet=ITEMS.slice(0,4).map(i=>i.k);saDraw(false);
+
+show();
+}
+</script>
+</body>
+</html>
